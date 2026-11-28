@@ -170,6 +170,62 @@ class FolderUidMapPersistenceTest extends TestCase
         $this->assertSame(['INBOX' => 'Flive0001'], $cache->getFolderMap());
     }
 
+    /**
+     * FolderSync synckey=0 keeps the collections across the rebuild; the
+     * reconcile step removes the ones whose folder is not live any more,
+     * with or without a folders[] entry, and leaves the others untouched.
+     */
+    public function testReconcileFoldersDropsCollectionsOfStaleFolders()
+    {
+        $synckey = '{11111111-2222-3333-4444-555500000000}3';
+        [$cache, $state] = $this->_newCache([
+            'folders' => [
+                'Flive0001' => [
+                    'class' => 'Email',
+                    'serverid' => 'INBOX',
+                    'type' => Horde_ActiveSync::FOLDER_TYPE_INBOX,
+                ],
+                'Fstale001' => [
+                    'class' => 'Email',
+                    'serverid' => 'INBOX/Stale',
+                    'type' => Horde_ActiveSync::FOLDER_TYPE_USER_MAIL,
+                ],
+            ],
+            'foldermap' => [
+                'INBOX' => 'Flive0001',
+                'INBOX/Stale' => 'Fstale001',
+            ],
+            'collections' => [
+                'Flive0001' => ['class' => 'Email', 'serverid' => 'INBOX', 'lastsynckey' => $synckey, 'pingable' => true],
+                'Fstale001' => ['class' => 'Email', 'serverid' => 'INBOX/Stale', 'lastsynckey' => $synckey],
+                'Fghost001' => ['class' => 'Email', 'serverid' => 'INBOX/Ghost', 'lastsynckey' => $synckey],
+                'RI' => ['class' => 'RI', 'serverid' => 'RI', 'lastsynckey' => $synckey],
+            ],
+        ]);
+
+        // Only the removed collections are written back, so a synckey that
+        // a parallel SYNC stored for a live collection is not overwritten.
+        $state->expects($this->once())
+            ->method('saveSyncCache')
+            ->with(
+                $this->anything(),
+                'device',
+                'user',
+                $this->callback(function ($dirty) {
+                    return is_array($dirty['collections'])
+                        && array_keys($dirty['collections']) === ['Fstale001', 'Fghost001'];
+                })
+            );
+
+        $cache->reconcileFolders(['Flive0001']);
+        $cache->save();
+
+        $collections = $cache->getCollections(false);
+        $this->assertSame(['Flive0001', 'RI'], array_keys($collections));
+        $this->assertSame($synckey, $collections['Flive0001']['lastsynckey']);
+        $this->assertTrue($cache->collectionIsPingable('Flive0001'));
+    }
+
     public function testGetBackendIdFallsBackToFolderMapWhenFoldersEmpty()
     {
         $state = $this->createMock(Horde_ActiveSync_State_Base::class);
