@@ -2897,10 +2897,17 @@ class Horde_ActiveSync_State_Sql extends Horde_ActiveSync_State_Base
             // folders + foldermap stay available and are reconciled to the live
             // set at the end of FolderSync (synckey=0).
             //
+            // Do not clearCollections() either. FolderSync synckey=0 rebuilds
+            // the hierarchy only: the item sync state of the collections is
+            // left in storage and folder UIDs stay the same, so the client
+            // keeps using its collection synckeys. Dropping them from the
+            // SyncCache made an explicit PING silently ignore every folder
+            // until the client happened to SYNC it again. Collections whose
+            // folder is gone are removed when the hierarchy is reconciled.
+            //
             // @author Torben Dannhauer <torben@dannhauer.de>
-            $this->_logger->notice('STATE: Clearing foldersync collections/hierarchy from synccache (keeping folders + foldermap).');
+            $this->_logger->notice('STATE: Resetting foldersync hierarchy key in synccache (keeping folders, foldermap and collections).');
             $cache->ensureFolderMap();
-            $cache->clearCollections();
             $cache->hierarchy = '0';
         }
         $cache->save();

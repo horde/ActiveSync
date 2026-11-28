@@ -174,6 +174,9 @@ when work proceeds on FRAMEWORK_6_1.
   `eas_folder_uid`) survives `clearFolders()`. FolderSync `synckey=0` no longer
   clears+saves an empty folders map mid-rebuild (Sql/Mongo `_resetDeviceState`);
   the live hierarchy is reconciled via `reconcileFolders()` after export.
+  Collection synckeys are kept across that reset as well, so explicit PING
+  requests keep monitoring the folders; `reconcileFolders()` drops the
+  collections of folders that are gone.
   `getFolderUidToBackendIdMap()` prefers `foldermap`; Collections resolve UIDs
   via foldermap fallback when the folders cache entry is missing. Renames update
   foldermap in place; deletes prune map entries.
