@@ -894,10 +894,12 @@ class Horde_ActiveSync_SyncCache
     }
 
     /**
-     * Remove folders (and foldermap entries) not in the live UID set.
+     * Remove folders, foldermap entries and collections not in the live UID
+     * set.
      *
-     * Used after FolderSync synckey=0 when folders were intentionally left
-     * in place during rebuild to avoid an empty-map race.
+     * Used after FolderSync synckey=0 when folders and collections were
+     * intentionally left in place during rebuild: folders to avoid an
+     * empty-map race, collections because their synckeys stay valid.
      *
      * @param array $liveFolderUids  EAS folder uids that still exist.
      *
@@ -916,6 +918,22 @@ class Horde_ActiveSync_SyncCache
             if (!isset($live[$uid])) {
                 unset($this->_data['foldermap'][$backendId]);
                 $this->_dirty['foldermap'] = true;
+            }
+        }
+        // And collections without a folders[] entry whose uid is not live.
+        // FolderSync synckey=0 no longer clears the collections, so this is
+        // where the ones of vanished folders go. The recipient cache is not
+        // tied to a backend folder (same exemption as when healing ghost
+        // collections).
+        //
+        // @author Torben Dannhauer <torben@dannhauer.de>
+        if (empty($this->_data['collections']) || !is_array($this->_data['collections'])) {
+            return;
+        }
+        foreach (array_keys($this->_data['collections']) as $id) {
+            if ($id !== 'RI' && !isset($live[$id])) {
+                unset($this->_data['collections'][$id]);
+                $this->_markCollectionsDirty($id);
             }
         }
     }
