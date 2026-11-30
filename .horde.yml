@@ -33,7 +33,7 @@ dependencies:
       horde/mapi: ^2
       horde/mime: ^3
       horde/stream: ^2
-      horde/support: ^3
+      horde/support: ^3.0.2
       horde/translation: ^3
       horde/util: ^3
     ext:
