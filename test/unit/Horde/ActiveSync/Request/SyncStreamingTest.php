@@ -27,6 +27,7 @@ use Horde_Stream_Temp;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use Horde_ActiveSync_Device;
 
 #[CoversClass(Horde_ActiveSync_Request_Sync::class)]
 #[CoversClass(Horde_ActiveSync_Wbxml_Encoder::class)]
@@ -278,7 +279,7 @@ class SyncStreamingTest extends TestCase
 
         foreach ([
             '_activeSync' => $as,
-            '_device' => $this->createMock(\Horde_ActiveSync_Device::class),
+            '_device' => $this->createMock(Horde_ActiveSync_Device::class),
             '_state' => $this->createMock(Horde_ActiveSync_State_Base::class),
             '_encoder' => $encoder,
             '_logger' => new Horde_ActiveSync_Log_Logger(new Horde_Log_Handler_Null()),
@@ -540,7 +541,7 @@ class SyncStreamingTest extends TestCase
 
         foreach ([
             '_activeSync' => $as,
-            '_device' => $this->createMock(\Horde_ActiveSync_Device::class),
+            '_device' => $this->createMock(Horde_ActiveSync_Device::class),
             '_state' => $this->createMock(Horde_ActiveSync_State_Base::class),
             '_encoder' => $encoder,
             '_logger' => new Horde_ActiveSync_Log_Logger(new Horde_Log_Handler_Null()),

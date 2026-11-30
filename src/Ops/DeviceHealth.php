@@ -36,8 +36,7 @@ final class DeviceHealth
         public readonly array $signals,
         public readonly array $collections,
         public ?string $logPath = null
-    ) {
-    }
+    ) {}
 
     public function withLogPath(?string $logPath): self
     {
@@ -60,7 +59,7 @@ final class DeviceHealth
     public function signalCodes(): array
     {
         $codes = array_map(
-            static fn (HealthSignal $signal): string => $signal->code,
+            static fn(HealthSignal $signal): string => $signal->code,
             $this->signals
         );
         foreach ($this->collections as $collection) {
@@ -85,11 +84,11 @@ final class DeviceHealth
             'hbinterval' => $this->hbinterval,
             'foldersyncrequired' => $this->foldersyncrequired,
             'signals' => array_map(
-                static fn (HealthSignal $signal): array => $signal->toArray(),
+                static fn(HealthSignal $signal): array => $signal->toArray(),
                 $this->signals
             ),
             'collections' => array_map(
-                static fn (CollectionHealth $collection): array => $collection->toArray(),
+                static fn(CollectionHealth $collection): array => $collection->toArray(),
                 $this->collections
             ),
             'logPath' => $this->logPath,

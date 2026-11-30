@@ -1754,7 +1754,7 @@ class Horde_ActiveSync_Collections implements IteratorAggregate
 
             $backendId = $uidToBackend[$id] ?? '';
             if ($backendId !== '' && $backendId !== false) {
-                $this->_restoreFolderCacheEntry($id, (string)$backendId, $collection);
+                $this->_restoreFolderCacheEntry($id, (string) $backendId, $collection);
                 $this->_logger->info(
                     sprintf(
                         'COLLECTIONS: Restored folder cache entry for %s from foldermap (%s).',

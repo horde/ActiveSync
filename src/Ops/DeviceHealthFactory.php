@@ -79,18 +79,14 @@ final class DeviceHealthFactory
             deviceType: (string) ($deviceRow['device_type'] ?? ''),
             version: self::nullableString($properties['version'] ?? null),
             rwstatus: (int) ($deviceRow['device_rwstatus'] ?? 0),
-            accountOnlyRwstatus:
-                (int) ($deviceRow['device_accountonly_rwstatus'] ?? 0),
+            accountOnlyRwstatus: (int) ($deviceRow['device_accountonly_rwstatus'] ?? 0),
             blocked: !empty($properties['blocked']),
             lastSyncTs: $lastSyncTs,
             cacheTimestamp: self::nullableInt($cacheData['timestamp'] ?? null),
             hbinterval: $hbinterval,
-            lasthbsyncstarted:
-                self::nullableInt($cacheData['lasthbsyncstarted'] ?? null),
-            lastsyncendnormal:
-                self::nullableInt($cacheData['lastsyncendnormal'] ?? null),
-            foldersyncrequired:
-                (int) ($cacheData['foldersyncrequired'] ?? 0),
+            lasthbsyncstarted: self::nullableInt($cacheData['lasthbsyncstarted'] ?? null),
+            lastsyncendnormal: self::nullableInt($cacheData['lastsyncendnormal'] ?? null),
+            foldersyncrequired: (int) ($cacheData['foldersyncrequired'] ?? 0),
             collections: self::collectionFacts(
                 is_array($cacheData['collections'] ?? null)
                     ? $cacheData['collections']
@@ -135,10 +131,8 @@ final class DeviceHealthFactory
             $facts[] = new CollectionFacts(
                 id: $collectionId,
                 class: self::nullableString($collection['class'] ?? null),
-                serverid:
-                    self::nullableString($collection['serverid'] ?? null),
-                lastsynckey:
-                    self::nullableString($collection['lastsynckey'] ?? null),
+                serverid: self::nullableString($collection['serverid'] ?? null),
+                lastsynckey: self::nullableString($collection['lastsynckey'] ?? null),
                 backlog: self::nullableInt($collection['backlog'] ?? null),
                 backlogpings: (int) ($collection['backlogpings'] ?? 0),
                 pingable: !empty($collection['pingable'])

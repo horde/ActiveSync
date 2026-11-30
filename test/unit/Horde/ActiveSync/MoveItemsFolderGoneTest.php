@@ -27,6 +27,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use ReflectionProperty;
+use Horde_ActiveSync_Device;
 
 #[CoversClass(Horde_ActiveSync_Request_MoveItems::class)]
 class MoveItemsFolderGoneTest extends TestCase
@@ -147,7 +148,7 @@ class MoveItemsFolderGoneTest extends TestCase
             ->getMock();
         $server->method('getImporter')->willReturn($importer);
 
-        $device = new \Horde_ActiveSync_Device($state);
+        $device = new Horde_ActiveSync_Device($state);
         $device->id = 'TESTDEVICE';
         $device->version = Horde_ActiveSync::VERSION_SIXTEENONE;
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');

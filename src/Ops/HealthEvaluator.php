@@ -112,7 +112,7 @@ final class HealthEvaluator
 
         $activityTimestamps = array_filter(
             [$facts->cacheTimestamp, $facts->lastSyncTs],
-            static fn (?int $timestamp): bool => $timestamp !== null
+            static fn(?int $timestamp): bool => $timestamp !== null
         );
         $ageSeconds = $activityTimestamps === []
             ? null
@@ -122,7 +122,7 @@ final class HealthEvaluator
                 && $ageSeconds <= $this->options->activeWithin);
 
         $statuses = array_map(
-            static fn (HealthSignal $signal): string => $signal->severity,
+            static fn(HealthSignal $signal): string => $signal->severity,
             $signals
         );
         foreach ($collections as $collection) {
@@ -168,7 +168,7 @@ final class HealthEvaluator
         }
 
         $statuses = array_map(
-            static fn (HealthSignal $signal): string => $signal->severity,
+            static fn(HealthSignal $signal): string => $signal->severity,
             $signals
         );
 

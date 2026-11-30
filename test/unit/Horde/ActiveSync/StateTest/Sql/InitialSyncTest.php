@@ -21,6 +21,9 @@ use Horde_ActiveSync_Log_Logger;
 use Horde_Log_Handler_Null;
 use ReflectionClass;
 
+/**
+ * @coversNothing
+ */
 class InitialSyncTest extends TestCase
 {
     public function testUpdateStateAcknowledgesExportedMessage()

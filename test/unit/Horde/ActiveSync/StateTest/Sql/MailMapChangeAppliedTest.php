@@ -20,12 +20,16 @@ use Horde_ActiveSync_State_Sql;
 use Horde_Db_Exception;
 use Horde_Log_Handler_Null;
 use ReflectionClass;
+use Horde_Db_Adapter;
 
+/**
+ * @coversNothing
+ */
 class MailMapChangeAppliedTest extends TestCase
 {
     public function testNonIntegerUidSkipsMailmapQuery(): void
     {
-        $db = $this->createMock(\Horde_Db_Adapter::class);
+        $db = $this->createMock(Horde_Db_Adapter::class);
         $db->expects($this->never())->method('selectValue');
 
         $state = $this->_newState($db);
@@ -39,7 +43,7 @@ class MailMapChangeAppliedTest extends TestCase
 
     public function testIntegerUidQueriesMailmap(): void
     {
-        $db = $this->createMock(\Horde_Db_Adapter::class);
+        $db = $this->createMock(Horde_Db_Adapter::class);
         $db->expects($this->once())
             ->method('selectValue')
             ->willReturn(1);
@@ -55,7 +59,7 @@ class MailMapChangeAppliedTest extends TestCase
 
     public function testDbFailureRollsBackOpenTransaction(): void
     {
-        $db = $this->createMock(\Horde_Db_Adapter::class);
+        $db = $this->createMock(Horde_Db_Adapter::class);
         $db->method('selectValue')
             ->willThrowException(new Horde_Db_Exception('SQLSTATE[22P02]'));
         $db->method('transactionStarted')->willReturn(true);

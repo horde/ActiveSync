@@ -20,6 +20,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Unit tests for idempotent email Sync import (Issue #85).
+ * @coversNothing
  */
 class Horde_ActiveSync_Connector_ImporterIdempotentImportTest extends TestCase
 {

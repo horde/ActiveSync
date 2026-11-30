@@ -1372,10 +1372,10 @@ class Horde_ActiveSync
     public static function getForcedTruncationSize(array $syncConfig)
     {
         if (array_key_exists('forcetruncationsize', $syncConfig)) {
-            return (int)$syncConfig['forcetruncationsize'];
+            return (int) $syncConfig['forcetruncationsize'];
         }
 
-        return (int)($syncConfig['maximumtruncationsize'] ?? 0);
+        return (int) ($syncConfig['maximumtruncationsize'] ?? 0);
     }
 
     /**
@@ -1395,7 +1395,7 @@ class Horde_ActiveSync
      */
     public static function forceTruncationSize($size, $forced)
     {
-        $forced = (int)$forced;
+        $forced = (int) $forced;
         if ($forced <= 0) {
             return $size;
         }
@@ -1417,7 +1417,7 @@ class Horde_ActiveSync
      */
     public static function applyForcedTruncationSize(array &$options, $forced)
     {
-        $forced = (int)$forced;
+        $forced = (int) $forced;
         if ($forced <= 0) {
             return;
         }

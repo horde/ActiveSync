@@ -33,6 +33,5 @@ final class ResolvedTime
     public function __construct(
         public readonly int $timestamp,
         public readonly ?string $unresolvedTzid = null
-    ) {
-    }
+    ) {}
 }

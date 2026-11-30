@@ -48,6 +48,9 @@ namespace Horde\ActiveSync\StateTest\Mongo {
     use Horde_Log_Handler_Null;
     use ReflectionClass;
 
+    /**
+     * @coversNothing
+     */
     class DeviceChangeTest extends TestCase
     {
         private const SERIES = '{a1b2c3d4-0000-0000-0000-000000000000}';

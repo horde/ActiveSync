@@ -28,6 +28,7 @@ use Horde_ActiveSync_SyncCache;
 use Horde_Log_Handler_Null;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
+use ReflectionProperty;
 
 #[CoversNothing]
 class CollectionsGhostFolderCacheTest extends TestCase
@@ -77,7 +78,7 @@ class CollectionsGhostFolderCacheTest extends TestCase
 
     protected function _cache(Horde_ActiveSync_Collections $collections): Horde_ActiveSync_SyncCache
     {
-        $prop = new \ReflectionProperty(Horde_ActiveSync_Collections::class, '_cache');
+        $prop = new ReflectionProperty(Horde_ActiveSync_Collections::class, '_cache');
         $prop->setAccessible(true);
 
         return $prop->getValue($collections);

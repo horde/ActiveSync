@@ -29,6 +29,7 @@ use Horde_Log_Handler_Null;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
+use Horde_ActiveSync_Device;
 
 #[CoversClass(Horde_ActiveSync_Request_LegacyCollection::class)]
 class LegacyCollectionTest extends TestCase
@@ -225,7 +226,7 @@ class LegacyCollectionTest extends TestCase
         $server->method('getCollectionsObject')->willReturn($collections);
         $server->method('getImporter')->willReturn($importer);
 
-        $device = new \Horde_ActiveSync_Device($state);
+        $device = new Horde_ActiveSync_Device($state);
         $device->id = 'TESTDEVICE';
         $device->version = Horde_ActiveSync::VERSION_TWELVEONE;
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');

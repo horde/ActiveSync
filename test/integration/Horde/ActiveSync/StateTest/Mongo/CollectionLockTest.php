@@ -26,6 +26,9 @@ namespace Horde\ActiveSync\StateTest\Mongo {
     use Horde_ActiveSync;
     use Horde_ActiveSync_State_Mongo;
 
+    /**
+     * @coversNothing
+     */
     class CollectionLockTest extends TestCase
     {
         public function testAcquireCollectionLockUsesFindAndModify()

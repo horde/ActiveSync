@@ -31,8 +31,7 @@ final class HealthOptions
         public readonly int $backlogGrace = 60,
         public readonly int $backlogTriggerMax = 3,
         public readonly int $backlogAbandonedAfter = 3600
-    ) {
-    }
+    ) {}
 
     public function now(): int
     {
