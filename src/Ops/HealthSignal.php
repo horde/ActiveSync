@@ -24,8 +24,7 @@ final class HealthSignal
         public readonly string $severity,
         public readonly string $detail,
         public readonly ?string $collectionId = null
-    ) {
-    }
+    ) {}
 
     public function toArray(): array
     {

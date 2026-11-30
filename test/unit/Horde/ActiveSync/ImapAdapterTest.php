@@ -19,6 +19,7 @@ use Horde_ActiveSync_Imap_Adapter;
 use Horde_ActiveSync_Interface_ImapFactory;
 use Horde_Imap_Client_Exception;
 use Horde_Imap_Client_Socket;
+use Horde_Exception_AuthenticationFailure;
 
 #[CoversNothing]
 class ImapAdapterTest extends TestCase
@@ -67,7 +68,7 @@ class ImapAdapterTest extends TestCase
         ]);
         $folder = new Horde_ActiveSync_Folder_Imap('INBOX', Horde_ActiveSync::CLASS_EMAIL);
 
-        $this->expectException(\Horde_Exception_AuthenticationFailure::class);
+        $this->expectException(Horde_Exception_AuthenticationFailure::class);
 
         $adapter->ping($folder);
     }

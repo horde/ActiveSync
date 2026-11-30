@@ -146,7 +146,7 @@ class Horde_ActiveSync_Request_Sync extends Horde_ActiveSync_Request_SyncBase
         $this->_streaming = !empty($syncSettings['streaming']);
         $streaming = $this->_streaming;
         if (isset($syncSettings['keepaliveinterval'])) {
-            $this->_keepAliveInterval = max(0, (int)$syncSettings['keepaliveinterval']);
+            $this->_keepAliveInterval = max(0, (int) $syncSettings['keepaliveinterval']);
         }
 
         try {

@@ -842,7 +842,7 @@ class Horde_ActiveSync_Imap_MessageBodyData
             return strlen($text);
         }
 
-        return (int)$reported;
+        return (int) $reported;
     }
 
     /**

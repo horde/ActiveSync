@@ -45,6 +45,5 @@ final class CollectionFacts
         public readonly ?int $backlog = null,
         public readonly int $backlogpings = 0,
         public readonly bool $pingable = false
-    ) {
-    }
+    ) {}
 }

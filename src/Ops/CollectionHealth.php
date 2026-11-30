@@ -29,8 +29,7 @@ final class CollectionHealth
         public readonly ?string $lastsynckey,
         public readonly string $status,
         public readonly array $signals
-    ) {
-    }
+    ) {}
 
     public function toArray(): array
     {
@@ -41,7 +40,7 @@ final class CollectionHealth
             'lastsynckey' => $this->lastsynckey,
             'status' => $this->status,
             'signals' => array_map(
-                static fn (HealthSignal $signal): array => $signal->toArray(),
+                static fn(HealthSignal $signal): array => $signal->toArray(),
                 $this->signals
             ),
         ];

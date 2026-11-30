@@ -857,8 +857,8 @@ class Horde_ActiveSync_Folder_Imap extends Horde_ActiveSync_Folder_Base implemen
 
             // Version 1 had messages as indexed array, but version 2 needs
             // associative array (uid => flags) for non-MODSEQ servers.
-            if (is_array($decoded['m']) && !empty($decoded['m']) &&
-                empty($decoded['s'][self::HIGHESTMODSEQ])) {
+            if (is_array($decoded['m']) && !empty($decoded['m'])
+                && empty($decoded['s'][self::HIGHESTMODSEQ])) {
                 $decoded['m'] = array_fill_keys($decoded['m'], []);
             }
         }

@@ -26,6 +26,8 @@ use Horde_ActiveSync_SyncCache;
 use Horde_Log_Handler_Null;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
+use ReflectionProperty;
+use stdClass;
 
 #[CoversNothing]
 class FolderUidMapPersistenceTest extends TestCase
@@ -266,10 +268,10 @@ class FolderUidMapPersistenceTest extends TestCase
                 ],
             ]);
 
-        $device = new \stdClass();
+        $device = new stdClass();
         $device->id = 'device';
         $device->user = 'user';
-        $prop = new \ReflectionProperty(Horde_ActiveSync_State_Base::class, '_deviceInfo');
+        $prop = new ReflectionProperty(Horde_ActiveSync_State_Base::class, '_deviceInfo');
         $prop->setAccessible(true);
         $prop->setValue($state, $device);
 

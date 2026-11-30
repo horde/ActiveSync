@@ -23,6 +23,7 @@ use PHPUnit\Framework\TestCase;
  * changeMessage(): rejected client data must surface as STATUS_INVALID so
  * the client stops resending the item, while a plain false stays a
  * retryable STATUS_SERVERERROR.
+ * @coversNothing
  */
 class Horde_ActiveSync_Connector_ImporterChangeStatusTest extends TestCase
 {

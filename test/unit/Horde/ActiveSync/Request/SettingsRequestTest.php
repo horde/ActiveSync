@@ -15,6 +15,7 @@ use Horde_ActiveSync_Request_Settings;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use Horde_ActiveSync_Message_Oof;
 
 #[CoversClass(Horde_ActiveSync_Request_Settings::class)]
 class SettingsRequestTest extends TestCase
@@ -59,7 +60,7 @@ class SettingsRequestTest extends TestCase
     /**
      * @param array $info
      *
-     * @return \Horde_ActiveSync_Message_Oof
+     * @return Horde_ActiveSync_Message_Oof
      */
     protected function _getOofObject(array $info)
     {

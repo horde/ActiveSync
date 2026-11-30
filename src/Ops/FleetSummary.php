@@ -29,8 +29,7 @@ final class FleetSummary
         public readonly int $wipePending,
         public readonly int $blocked,
         public readonly int $asOf
-    ) {
-    }
+    ) {}
 
     public static function fromDevices(iterable $deviceHealths, int $asOf): self
     {

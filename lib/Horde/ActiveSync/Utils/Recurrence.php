@@ -12,7 +12,7 @@ use Horde\Icalendar\Calendar\Vevent;
  */
 class Horde_ActiveSync_Utils_Recurrence
 {
-  /** @see Horde_ActiveSync_Message_Appointment::$_dayOfWeekMap */
+    /** @see Horde_ActiveSync_Message_Appointment::$_dayOfWeekMap */
     protected static $_dayOfWeekMap = [
         Horde_Date::DATE_SUNDAY    => Horde_Date::MASK_SUNDAY,
         Horde_Date::DATE_MONDAY    => Horde_Date::MASK_MONDAY,

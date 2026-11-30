@@ -23,6 +23,9 @@ use Horde_Icalendar_Vevent;
 use Horde_Log_Handler_Null;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Horde_ActiveSync_Message_Appointment;
+use Horde_ActiveSync_Message_MeetingRequestRecurrence;
+use Horde_ActiveSync_Message_Recurrence;
 
 #[CoversClass(Horde_ActiveSync_Message_MeetingRequest::class)]
 class MeetingRequestTest extends TestCase
@@ -117,11 +120,11 @@ class MeetingRequestTest extends TestCase
         $recurrences = $message->getProperty('recurrences');
         $this->assertCount(1, $recurrences);
         $this->assertInstanceOf(
-            \Horde_ActiveSync_Message_MeetingRequestRecurrence::class,
+            Horde_ActiveSync_Message_MeetingRequestRecurrence::class,
             $recurrences[0]
         );
         $this->assertSame(
-            \Horde_ActiveSync_Message_Recurrence::TYPE_WEEKLY,
+            Horde_ActiveSync_Message_Recurrence::TYPE_WEEKLY,
             $recurrences[0]->getProperty('type')
         );
         $this->assertSame(5, (int) $recurrences[0]->getProperty('occurrences'));
@@ -136,7 +139,7 @@ class MeetingRequestTest extends TestCase
 
         $this->assertSame('3', $message->getProperty('instancetype'));
         $this->assertInstanceOf(
-            \Horde_Date::class,
+            Horde_Date::class,
             $message->getProperty('recurrenceid')
         );
     }
@@ -315,11 +318,11 @@ class MeetingRequestTest extends TestCase
         );
 
         $this->assertSame(
-            \Horde_ActiveSync_Message_Appointment::SENSITIVITY_PRIVATE,
+            Horde_ActiveSync_Message_Appointment::SENSITIVITY_PRIVATE,
             $message->getProperty('sensitivity')
         );
         $this->assertSame(
-            \Horde_ActiveSync_Message_Appointment::BUSYSTATUS_TENTATIVE,
+            Horde_ActiveSync_Message_Appointment::BUSYSTATUS_TENTATIVE,
             $message->getProperty('busystatus')
         );
     }
@@ -332,7 +335,7 @@ class MeetingRequestTest extends TestCase
         );
 
         $this->assertSame(
-            \Horde_ActiveSync_Message_Appointment::SENSITIVITY_CONFIDENTIAL,
+            Horde_ActiveSync_Message_Appointment::SENSITIVITY_CONFIDENTIAL,
             $message->getProperty('sensitivity')
         );
     }
@@ -418,16 +421,14 @@ class MeetingRequestTest extends TestCase
         string $version,
         array $extraEventLines = [],
         string $method = 'REQUEST'
-    ): Horde_ActiveSync_Message_MeetingRequest
-    {
+    ): Horde_ActiveSync_Message_MeetingRequest {
         return $this->_parse($this->_buildVcalendar($extraEventLines, $method), $version);
     }
 
     protected function _parse(
         string $ics,
         string $version = Horde_ActiveSync::VERSION_SIXTEENONE
-    ): Horde_ActiveSync_Message_MeetingRequest
-    {
+    ): Horde_ActiveSync_Message_MeetingRequest {
         $logger = new Horde_ActiveSync_Log_Logger(new Horde_Log_Handler_Null());
         $message = new Horde_ActiveSync_Message_MeetingRequest([
             'logger' => $logger,
@@ -444,8 +445,7 @@ class MeetingRequestTest extends TestCase
         array $extraEventLines = [],
         string $method = 'REQUEST',
         array $timezoneLines = []
-    ): string
-    {
+    ): string {
         return implode("\r\n", array_merge([
             'BEGIN:VCALENDAR',
             'VERSION:2.0',

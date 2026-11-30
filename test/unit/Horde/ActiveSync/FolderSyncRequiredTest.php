@@ -20,6 +20,7 @@ use Horde_Log_Handler_Null;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
+use ReflectionProperty;
 
 #[CoversNothing]
 class FolderSyncRequiredTest extends TestCase
@@ -91,7 +92,7 @@ class FolderSyncRequiredTest extends TestCase
             ->onlyMethods([])
             ->getMock();
 
-        $collectionsProp = new \ReflectionProperty($handler, '_collections');
+        $collectionsProp = new ReflectionProperty($handler, '_collections');
         $collectionsProp->setAccessible(true);
         $collectionsProp->setValue($handler, $collections);
 
@@ -120,7 +121,7 @@ class FolderSyncRequiredTest extends TestCase
             ->onlyMethods([])
             ->getMock();
 
-        $collectionsProp = new \ReflectionProperty($handler, '_collections');
+        $collectionsProp = new ReflectionProperty($handler, '_collections');
         $collectionsProp->setAccessible(true);
         $collectionsProp->setValue($handler, $collections);
 

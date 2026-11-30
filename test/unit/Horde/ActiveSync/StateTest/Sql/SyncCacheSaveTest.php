@@ -20,6 +20,9 @@ use Horde_ActiveSync_State_Sql;
 use Horde_Log_Handler_Null;
 use ReflectionClass;
 
+/**
+ * @coversNothing
+ */
 class SyncCacheSaveTest extends TestCase
 {
     public function testInsertNewCacheRow()

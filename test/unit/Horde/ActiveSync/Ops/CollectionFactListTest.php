@@ -39,7 +39,7 @@ class CollectionFactListTest extends TestCase
         $this->assertNull($list->get('missing'));
         $this->assertFalse(isset($list['missing']));
         $this->assertSame(['mail', 'calendar'], array_map(
-            static fn (CollectionFacts $facts): string => $facts->id,
+            static fn(CollectionFacts $facts): string => $facts->id,
             $list->all()
         ));
     }

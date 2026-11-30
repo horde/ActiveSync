@@ -21,6 +21,9 @@ use Horde_ActiveSync_Message_Base;
 use Horde_Log_Handler_Null;
 use ReflectionClass;
 
+/**
+ * @coversNothing
+ */
 class ExporterPrefetchTest extends TestCase
 {
     /**

@@ -534,9 +534,7 @@ abstract class Horde_ActiveSync_Driver_Base
      *
      * @param array $folders  An array of backend folder ids.
      */
-    public function prefetchFolderStatus(array $folders)
-    {
-    }
+    public function prefetchFolderStatus(array $folders) {}
 
     /**
      * Delete a folder on the server.

@@ -200,7 +200,7 @@ class HealthEvaluatorTest extends TestCase
         $this->assertSame(
             [SignalCode::BACKLOG_PENDING],
             array_map(
-                static fn (HealthSignal $signal): string => $signal->code,
+                static fn(HealthSignal $signal): string => $signal->code,
                 $health->collections[1]->signals
             )
         );

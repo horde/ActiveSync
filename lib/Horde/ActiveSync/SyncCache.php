@@ -460,7 +460,7 @@ class Horde_ActiveSync_SyncCache
      */
     public function getBacklogPingCount($id)
     {
-        return (int)($this->_data['collections'][$id]['backlogpings'] ?? 0);
+        return (int) ($this->_data['collections'][$id]['backlogpings'] ?? 0);
     }
 
     /**
@@ -475,8 +475,8 @@ class Horde_ActiveSync_SyncCache
         if (empty($this->_data['collections'][$id])) {
             return;
         }
-        $this->_data['collections'][$id]['backlogpings'] =
-            $this->getBacklogPingCount($id) + 1;
+        $this->_data['collections'][$id]['backlogpings']
+            = $this->getBacklogPingCount($id) + 1;
         $this->_markCollectionsDirty($id);
     }
 
@@ -1053,7 +1053,7 @@ class Horde_ActiveSync_SyncCache
      */
     public function getFolderSyncRequiredIgnoredCount()
     {
-        return (int)($this->_data['foldersyncrequired'] ?? 0);
+        return (int) ($this->_data['foldersyncrequired'] ?? 0);
     }
 
     /**

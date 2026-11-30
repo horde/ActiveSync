@@ -23,6 +23,9 @@ use Horde_Db_Value_Binary;
 use Horde_Log_Handler_Null;
 use ReflectionClass;
 
+/**
+ * @coversNothing
+ */
 class ReadonlyLoadStateTest extends TestCase
 {
     private const SYNCKEY = '{6a13541c-a3bc-448b-853c-915b00000000}14';

@@ -23,6 +23,7 @@ use PHPUnit\Framework\TestCase;
  * detection strategies (Issue #94): EAS cannot represent a message flagged
  * for deletion, so such messages are removed from (or never exported to)
  * the client instead of being synced as live mail.
+ * @coversNothing
  */
 class Horde_ActiveSync_Imap_StrategyDeletedFlagTest extends TestCase
 {

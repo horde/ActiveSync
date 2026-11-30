@@ -37,6 +37,5 @@ final class DeviceFacts
         public readonly ?int $lastsyncendnormal,
         public readonly int $foldersyncrequired,
         public readonly CollectionFactList $collections
-    ) {
-    }
+    ) {}
 }

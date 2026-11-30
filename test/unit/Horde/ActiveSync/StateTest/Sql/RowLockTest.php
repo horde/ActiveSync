@@ -28,6 +28,9 @@ use Horde_Db_Exception;
 use Horde_Log_Handler_Null;
 use ReflectionClass;
 
+/**
+ * @coversNothing
+ */
 class RowLockTest extends TestCase
 {
     public function testReadStateRowSelectsForUpdateAndCommitsImmediately()

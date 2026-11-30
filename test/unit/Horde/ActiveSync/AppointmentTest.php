@@ -22,6 +22,7 @@ use Horde_Date;
 use Horde_ActiveSync_Device;
 use Horde_Date_Recurrence;
 use Horde_ActiveSync_Message_Recurrence;
+use ReflectionMethod;
 
 #[CoversNothing]
 class AppointmentTest extends TestCase
@@ -544,7 +545,7 @@ class AppointmentTest extends TestCase
         $message->organizername = 'Organizer';
         $message->organizeremail = 'org@example.com';
 
-        $method = new \ReflectionMethod($message, '_validateDecodedValues');
+        $method = new ReflectionMethod($message, '_validateDecodedValues');
         $method->setAccessible(true);
         $this->assertTrue($method->invoke($message));
         $this->assertFalse($message->getProperty('uid'));

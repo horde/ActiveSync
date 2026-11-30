@@ -25,6 +25,9 @@ use Horde_Log_Handler_Null;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
+use Horde_ActiveSync_Device;
+use Horde_ActiveSync_Message_Base;
+use Horde_Exception_NotFound;
 
 #[CoversClass(Horde_ActiveSync_Connector_Exporter_Sync::class)]
 class SyncTest extends TestCase
@@ -74,7 +77,7 @@ class SyncTest extends TestCase
 
         $driver = $this->createMock(Horde_ActiveSync_Driver_Base::class);
         $driver->method('fetch')
-            ->willThrowException(new \Horde_Exception_NotFound());
+            ->willThrowException(new Horde_Exception_NotFound());
 
         $collection = [
             'serverid' => 'INBOX',
@@ -99,7 +102,7 @@ class SyncTest extends TestCase
         $fixture->state->method('getDraftUidForClientId')
             ->willReturnMap([['55500', '55700']]);
 
-        $message = $this->createMock(\Horde_ActiveSync_Message_Base::class);
+        $message = $this->createMock(Horde_ActiveSync_Message_Base::class);
         $driver = $this->createMock(Horde_ActiveSync_Driver_Base::class);
         $driver->expects($this->once())
             ->method('fetch')
@@ -124,7 +127,7 @@ class SyncTest extends TestCase
 
         $failingDriver = $this->createMock(Horde_ActiveSync_Driver_Base::class);
         $failingDriver->method('fetch')
-            ->willThrowException(new \Horde_Exception_NotFound());
+            ->willThrowException(new Horde_Exception_NotFound());
         $collection = [
             'serverid' => 'INBOX',
             'fetchids' => ['169864'],
@@ -132,7 +135,7 @@ class SyncTest extends TestCase
         $fixture->exporter->fetchIds($failingDriver, $collection);
         $this->assertSame(['169864'], $fixture->exporter->getFailedFetchIds());
 
-        $message = $this->createMock(\Horde_ActiveSync_Message_Base::class);
+        $message = $this->createMock(Horde_ActiveSync_Message_Base::class);
         $driver = $this->createMock(Horde_ActiveSync_Driver_Base::class);
         $driver->method('fetch')->willReturn($message);
         $fixture->exporter->fetchIds($driver, $collection);
@@ -293,7 +296,7 @@ class SyncTest extends TestCase
         );
         $server->setSupportedVersion($clientVersion);
 
-        $device = new \Horde_ActiveSync_Device($state);
+        $device = new Horde_ActiveSync_Device($state);
         $device->version = $clientVersion;
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');
         $deviceRef->setAccessible(true);

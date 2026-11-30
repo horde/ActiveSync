@@ -21,6 +21,9 @@ use Horde_Db_Adapter_Pdo_Sqlite;
 use Horde_Db_Migration_Migrator;
 use Horde_Log_Handler_Null;
 
+/**
+ * @coversNothing
+ */
 class AccountOnlyRemoteWipeTest extends TestCase
 {
     /** @var Horde_ActiveSync_State_Sql */

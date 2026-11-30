@@ -38,9 +38,7 @@ class EasMessageBuilderMeetingRequestTest extends TestCase
         ]);
 
         $part = new class ($ics) {
-            public function __construct(private string $ics)
-            {
-            }
+            public function __construct(private string $ics) {}
 
             public function getContents(): string
             {
@@ -53,9 +51,7 @@ class EasMessageBuilderMeetingRequestTest extends TestCase
             }
         };
         $imapMessage = new class ($part) {
-            public function __construct(private object $part)
-            {
-            }
+            public function __construct(private object $part) {}
 
             public function hasiCalendar(): object
             {

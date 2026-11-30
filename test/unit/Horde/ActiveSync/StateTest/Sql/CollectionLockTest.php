@@ -25,16 +25,20 @@ use Horde_Db_Exception;
 use Horde_Db_Value_Binary;
 use Horde_Log_Handler_Null;
 use ReflectionClass;
+use Horde_Db_Adapter;
 
 /**
  * tables() is provided by the schema object via __call() on real adapters,
  * so it must be declared explicitly for mocking.
  */
-interface DbAdapterWithTables extends \Horde_Db_Adapter
+interface DbAdapterWithTables extends Horde_Db_Adapter
 {
     public function tables();
 }
 
+/**
+ * @coversNothing
+ */
 class CollectionLockTest extends TestCase
 {
     public function testAcquireAndReleaseCollectionLockOnSqlite()
