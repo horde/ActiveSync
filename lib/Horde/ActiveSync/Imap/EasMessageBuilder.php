@@ -455,7 +455,7 @@ class Horde_ActiveSync_Imap_EasMessageBuilder
      */
     protected function _getEASImportance($importance)
     {
-        switch (HordeString::lower($importance)) {
+        switch (HordeString::lower((string) $importance)) {
             case '1':
             case 'high':
                 return 2;
