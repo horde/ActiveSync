@@ -13,7 +13,7 @@
          failOnNotice="true"
          failOnWarning="true"
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.0/phpunit.xsd">
-  <source>
+  <source ignoreIndirectDeprecations="true">
     <include>
       <directory suffix=".php">lib</directory>
       <directory suffix=".php">src</directory>
