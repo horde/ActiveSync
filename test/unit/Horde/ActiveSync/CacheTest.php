@@ -15,6 +15,7 @@ use PHPUnit\Framework\TestCase;
 use Horde_ActiveSync_SyncCache;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class CacheTest extends TestCase
 {
     protected $_fixture;

@@ -15,6 +15,7 @@ use PHPUnit\Framework\TestCase;
 use Horde\ActiveSync\Test\Support\ActiveSyncServerTrait;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class AutodiscoverTest extends TestCase
 {
     use ActiveSyncServerTrait;

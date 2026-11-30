@@ -32,6 +32,7 @@ use ReflectionProperty;
 use Horde_ActiveSync_Device;
 
 #[CoversClass(Horde_ActiveSync_Request_LegacyCollection::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class LegacyCollectionTest extends TestCase
 {
     private const SYNCKEY = '{00000000-0000-0000-0000-000000000001}1';

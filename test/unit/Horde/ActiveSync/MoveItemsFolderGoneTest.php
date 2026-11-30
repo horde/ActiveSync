@@ -30,6 +30,7 @@ use ReflectionProperty;
 use Horde_ActiveSync_Device;
 
 #[CoversClass(Horde_ActiveSync_Request_MoveItems::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class MoveItemsFolderGoneTest extends TestCase
 {
     protected function tearDown(): void

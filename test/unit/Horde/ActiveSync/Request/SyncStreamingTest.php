@@ -31,6 +31,7 @@ use Horde_ActiveSync_Device;
 
 #[CoversClass(Horde_ActiveSync_Request_Sync::class)]
 #[CoversClass(Horde_ActiveSync_Wbxml_Encoder::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class SyncStreamingTest extends TestCase
 {
     public function testStreamingWindowSizeCapsWindow()

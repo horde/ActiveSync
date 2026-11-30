@@ -17,6 +17,7 @@ use Horde_Date;
 use Horde_String;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class DeviceTest extends TestCase
 {
     public function testDeviceDetection()

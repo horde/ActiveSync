@@ -26,6 +26,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(DeviceHealthFactory::class)]
 #[CoversClass(DeviceFacts::class)]
 #[CoversClass(CollectionFacts::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class DeviceHealthFactoryTest extends TestCase
 {
     private const NOW = 1_700_000_000;

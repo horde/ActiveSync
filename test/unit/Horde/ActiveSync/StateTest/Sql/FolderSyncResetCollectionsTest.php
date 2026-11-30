@@ -40,6 +40,7 @@ use ReflectionClass;
 use ReflectionProperty;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class FolderSyncResetCollectionsTest extends TestCase
 {
     private const DEVICE = 'device';

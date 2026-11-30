@@ -82,7 +82,7 @@ class Horde_ActiveSync_Utils_Recurrence
     ): Horde_ActiveSync_Message_Recurrence {
         $r = new Horde_ActiveSync_Message_Recurrence($options);
 
-        if (!empty($options['firstdayofweek'])
+        if (isset($options['firstdayofweek'])
             && ($options['protocolversion'] ?? '') >= Horde_ActiveSync::VERSION_FOURTEENONE) {
             $r->firstdayofweek = $options['firstdayofweek'];
         }

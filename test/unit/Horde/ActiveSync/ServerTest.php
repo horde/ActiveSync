@@ -16,6 +16,7 @@ use Horde\ActiveSync\Test\Support\ActiveSyncServerTrait;
 use Horde_ActiveSync;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class ServerTest extends TestCase
 {
     use ActiveSyncServerTrait;

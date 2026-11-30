@@ -30,6 +30,7 @@ use Horde_ActiveSync_Message_Base;
 use Horde_Exception_NotFound;
 
 #[CoversClass(Horde_ActiveSync_Connector_Exporter_Sync::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class SyncTest extends TestCase
 {
     /**

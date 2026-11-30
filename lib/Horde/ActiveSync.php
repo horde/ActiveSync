@@ -31,6 +31,7 @@
  */
 use Horde\Util\HordeString;
 
+#[AllowDynamicProperties]
 class Horde_ActiveSync
 {
     /* Conflict resolution */

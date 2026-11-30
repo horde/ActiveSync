@@ -24,8 +24,10 @@ use Horde_ActiveSync_State_Base;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use ReflectionMethod;
 
 #[CoversClass(Horde_ActiveSync_State_Base::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class GhostUidEvictionTest extends TestCase
 {
     public function testGhostUidInjectedAsDeletion()
@@ -157,10 +159,15 @@ class GhostUidEvictionTest extends TestCase
         }
         $folder->addGhostUids($ghostUids);
 
-        $state = $this->getMockForAbstractClass(
-            Horde_ActiveSync_State_Base::class,
-            [[]]
+        $abstractMethods = array_map(
+            static fn(ReflectionMethod $method): string => $method->getName(),
+            (new ReflectionClass(Horde_ActiveSync_State_Base::class))
+                ->getMethods(ReflectionMethod::IS_ABSTRACT)
         );
+        $state = $this->getMockBuilder(Horde_ActiveSync_State_Base::class)
+            ->setConstructorArgs([[]])
+            ->onlyMethods($abstractMethods)
+            ->getMock();
 
         $ref = new ReflectionClass(Horde_ActiveSync_State_Base::class);
         foreach ([

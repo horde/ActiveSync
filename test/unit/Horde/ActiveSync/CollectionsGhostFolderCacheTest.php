@@ -31,6 +31,7 @@ use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class CollectionsGhostFolderCacheTest extends TestCase
 {
     private const GHOST_UID = 'A99cfc101';

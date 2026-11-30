@@ -16,6 +16,7 @@ namespace Horde\ActiveSync\Calendar;
 use Horde\Icalendar\Calendar\VCalendar;
 use Horde\Icalendar\Component\AbstractComponent;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(CalendarTimeResolver::class)]
@@ -111,9 +112,7 @@ class CalendarTimeResolverTest extends TestCase
         $this->assertNull($result->unresolvedTzid);
     }
 
-    /**
-     * @dataProvider customZoneProvider
-     */
+    #[DataProvider('customZoneProvider')]
     public function testCustomTzidIsResolvedFromVtimezone(string $local, int $expectedUtc): void
     {
         $result = $this->resolve(
@@ -173,9 +172,7 @@ class CalendarTimeResolverTest extends TestCase
         $this->assertNull($result->unresolvedTzid);
     }
 
-    /**
-     * @dataProvider invalidValueProvider
-     */
+    #[DataProvider('invalidValueProvider')]
     public function testInvalidValueResolvesToNull(string $line): void
     {
         $this->assertNull($this->resolve($line));

@@ -26,10 +26,13 @@ use Horde_ActiveSync_SyncCache;
 use Horde_Log_Handler_Null;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
+use ReflectionMethod;
 use ReflectionProperty;
 use stdClass;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class FolderUidMapPersistenceTest extends TestCase
 {
     protected function _newCache(array $stored = []): array
@@ -252,9 +255,15 @@ class FolderUidMapPersistenceTest extends TestCase
 
     public function testStateMapPrefersPersistedFolderMap()
     {
+        $abstractMethods = array_map(
+            static fn(ReflectionMethod $method): string => $method->getName(),
+            (new ReflectionClass(Horde_ActiveSync_State_Base::class))
+                ->getMethods(ReflectionMethod::IS_ABSTRACT)
+        );
         $state = $this->getMockBuilder(Horde_ActiveSync_State_Base::class)
             ->disableOriginalConstructor()
-            ->getMockForAbstractClass();
+            ->onlyMethods($abstractMethods)
+            ->getMock();
         $state->expects($this->once())
             ->method('getSyncCache')
             ->willReturn([

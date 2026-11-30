@@ -18,6 +18,7 @@ use Horde_ActiveSync;
 use Horde_ActiveSync_SyncCache;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class ContactTest extends TestCase
 {
     /**

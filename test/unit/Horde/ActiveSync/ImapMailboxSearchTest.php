@@ -28,6 +28,7 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 #[CoversClass(Horde_ActiveSync_Imap_Adapter::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class ImapMailboxSearchTest extends TestCase
 {
     public function testQueryMailboxSearchesInboxFirst()

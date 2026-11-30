@@ -65,6 +65,11 @@ class Horde_ActiveSync_Folder_Collection extends Horde_ActiveSync_Folder_Base im
         );
     }
 
+    public function __serialize(): array
+    {
+        return ['data' => $this->serialize()];
+    }
+
     /**
      * Reconstruct the object from serialized data.
      *
@@ -83,6 +88,14 @@ class Horde_ActiveSync_Folder_Collection extends Horde_ActiveSync_Folder_Base im
         $this->haveInitialSync = $data['i'];
         $this->_lastSinceDate = empty($data['lsd']) ? 0 : $data['lsd'];
         $this->_softDelete = empty($data['sd']) ? 0 : $data['sd'];
+    }
+
+    public function __unserialize(array $data): void
+    {
+        if (!isset($data['data']) || !is_string($data['data'])) {
+            throw new Horde_ActiveSync_Exception_StaleState('Cache version change');
+        }
+        $this->unserialize($data['data']);
     }
 
 }
