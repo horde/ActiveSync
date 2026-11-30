@@ -115,7 +115,6 @@ class FindRequestTest extends TestCase
     {
         $method = (new ReflectionClass(Horde_ActiveSync_Request_Find::class))
             ->getMethod('_parseFindRange');
-        $method->setAccessible(true);
 
         return $method->invoke(null, $range);
     }

@@ -275,7 +275,6 @@ class ImapMailboxSearchTest extends TestCase
                 if ($queries !== null) {
                     $ref = new ReflectionClass($query);
                     $prop = $ref->getProperty('_search');
-                    $prop->setAccessible(true);
                     $queries[] = $prop->getValue($query);
                 }
                 if ($imapText !== null) {

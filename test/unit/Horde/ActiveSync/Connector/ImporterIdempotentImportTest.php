@@ -264,7 +264,6 @@ class Horde_ActiveSync_Connector_ImporterIdempotentImportTest extends TestCase
 
         $ref = new ReflectionClass($importer);
         $folderId = $ref->getProperty('_folderId');
-        $folderId->setAccessible(true);
         $folderId->setValue($importer, 'INBOX/Drafts');
 
         $result = $importer->importMessageMove(['100'], 'trash-uid');

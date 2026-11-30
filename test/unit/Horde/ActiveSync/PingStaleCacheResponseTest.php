@@ -37,7 +37,6 @@ class PingStaleCacheResponseTest extends TestCase
     protected function tearDown(): void
     {
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');
-        $deviceRef->setAccessible(true);
         $deviceRef->setValue(null, null);
         parent::tearDown();
     }
@@ -82,7 +81,6 @@ class PingStaleCacheResponseTest extends TestCase
         $fixture->decoder->readWbxmlHeader();
 
         $method = new ReflectionMethod(Horde_ActiveSync_Request_Ping::class, '_handle');
-        $method->setAccessible(true);
         $this->assertTrue($method->invoke($fixture->handler));
 
         $wbxml = $this->_readStream($fixture->output);
@@ -140,7 +138,6 @@ class PingStaleCacheResponseTest extends TestCase
         $device->id = 'TESTDEVICE';
         $device->version = Horde_ActiveSync::VERSION_SIXTEEN;
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');
-        $deviceRef->setAccessible(true);
         $deviceRef->setValue(null, $device);
 
         $handler = new Horde_ActiveSync_Request_Ping($server);

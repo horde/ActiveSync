@@ -45,17 +45,14 @@ class SearchStreamingTest extends TestCase
             '_lastKeepAlive' => microtime(true),
         ] as $property => $value) {
             $prop = $ref->getProperty($property);
-            $prop->setAccessible(true);
             $prop->setValue($search, $value);
         }
 
         $method = $ref->getMethod('_emitKeepAlive');
-        $method->setAccessible(true);
 
         $this->assertSame(0, $method->invoke($search));
 
         $last = $ref->getProperty('_lastKeepAlive');
-        $last->setAccessible(true);
         $last->setValue($search, microtime(true) - 20);
 
         $this->assertSame(1, $method->invoke($search));

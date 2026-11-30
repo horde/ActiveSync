@@ -158,12 +158,10 @@ class InitialSyncTest extends TestCase
             '_syncPendingBlob' => null,
         ] as $prop => $value) {
             $p = $ref->getProperty($prop);
-            $p->setAccessible(true);
             $p->setValue($state, $value);
         }
 
         $logger = $ref->getProperty('_logger');
-        $logger->setAccessible(true);
         $logger->setValue(
             $state,
             new Horde_ActiveSync_Log_Logger(new Horde_Log_Handler_Null())
@@ -176,7 +174,6 @@ class InitialSyncTest extends TestCase
     {
         $ref = new ReflectionClass($state);
         $p = $ref->getProperty('_changes');
-        $p->setAccessible(true);
 
         return $p->getValue($state);
     }

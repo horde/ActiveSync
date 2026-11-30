@@ -547,7 +547,6 @@ class AppointmentTest extends TestCase
         $message->organizeremail = 'org@example.com';
 
         $method = new ReflectionMethod($message, '_validateDecodedValues');
-        $method->setAccessible(true);
         $this->assertTrue($method->invoke($message));
         $this->assertFalse($message->getProperty('uid'));
         $this->assertFalse($message->getProperty('dtstamp'));

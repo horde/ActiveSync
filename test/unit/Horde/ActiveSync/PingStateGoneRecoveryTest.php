@@ -99,7 +99,6 @@ class PingStateGoneRecoveryTest extends TestCase
     private function _setCollections(Horde_ActiveSync_Collections $collections, array $data)
     {
         $property = new ReflectionProperty(Horde_ActiveSync_Collections::class, '_collections');
-        $property->setAccessible(true);
         $property->setValue($collections, $data);
     }
 
@@ -111,7 +110,6 @@ class PingStateGoneRecoveryTest extends TestCase
             Horde_ActiveSync_Collections::class,
             '_refreshAndRetryCollectionState'
         );
-        $method->setAccessible(true);
 
         return $method->invoke($collections, $id);
     }

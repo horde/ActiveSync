@@ -49,7 +49,6 @@ class Bug13711Fixtures
     {
         $ref = new ReflectionClass(Horde_ActiveSync::class);
         $prop = $ref->getProperty('_version');
-        $prop->setAccessible(true);
         $prop->setValue(null, $version);
     }
 }

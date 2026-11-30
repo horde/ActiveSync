@@ -139,7 +139,6 @@ class SyncGhostFetchTest extends TestCase
             '_logger' => new Horde_ActiveSync_Log_Logger(new Horde_Log_Handler_Null()),
         ] as $property => $value) {
             $prop = $ref->getProperty($property);
-            $prop->setAccessible(true);
             $prop->setValue($sync, $value);
         }
 
@@ -162,7 +161,6 @@ class SyncGhostFetchTest extends TestCase
     {
         $ref = new ReflectionClass($fixture->request);
         $method = $ref->getMethod('_getGhostFetchIds');
-        $method->setAccessible(true);
 
         return $method->invoke(
             $fixture->request,

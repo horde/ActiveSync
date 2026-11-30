@@ -199,7 +199,6 @@ class BacklogPingRecoveryTest extends TestCase
         $collections->method('getCollectionChangeCount')->willReturn(0);
 
         $property = new ReflectionProperty(Horde_ActiveSync_Collections::class, '_collections');
-        $property->setAccessible(true);
         $property->setValue($collections, [
             self::COLLECTION_ID => [
                 'id' => self::COLLECTION_ID,

@@ -68,7 +68,6 @@ class SettingsRequestTest extends TestCase
             ->newInstanceWithoutConstructor();
         $method = (new ReflectionClass(Horde_ActiveSync_Request_Settings::class))
             ->getMethod('_getOofObject');
-        $method->setAccessible(true);
 
         return $method->invoke($request, $info);
     }
