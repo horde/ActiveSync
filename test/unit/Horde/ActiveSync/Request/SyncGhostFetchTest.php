@@ -33,6 +33,7 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 #[CoversClass(Horde_ActiveSync_Request_Sync::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class SyncGhostFetchTest extends TestCase
 {
     public function testGhostFetchIdDetectedWhenUntrackedInFolderState()

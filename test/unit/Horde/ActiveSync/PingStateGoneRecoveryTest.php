@@ -23,6 +23,7 @@ use ReflectionMethod;
 use ReflectionProperty;
 
 #[CoversClass(Horde_ActiveSync_Collections::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class PingStateGoneRecoveryTest extends TestCase
 {
     private const COLLECTION_ID = 'T3a22eaf2';

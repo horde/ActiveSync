@@ -25,6 +25,7 @@ use PHPUnit\Framework\TestCase;
  * retryable STATUS_SERVERERROR.
  * @coversNothing
  */
+#[PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class Horde_ActiveSync_Connector_ImporterChangeStatusTest extends TestCase
 {
     public function testBackendErrorStatusIsReportedForModify(): void

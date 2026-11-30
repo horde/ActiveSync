@@ -15,6 +15,7 @@ use Horde\ActiveSync\StateTest\Sql\TestBase;
 use Horde_Db_Adapter_Pdo_Sqlite;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class SqliteTest extends TestBase
 {
     public static function setUpBeforeClass(): void

@@ -31,6 +31,7 @@ use ReflectionProperty;
 use Horde_ActiveSync_Device;
 
 #[CoversClass(Horde_ActiveSync_Request_Ping::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class PingStaleCacheResponseTest extends TestCase
 {
     protected function tearDown(): void

@@ -22,8 +22,10 @@ use Horde_Stream_Temp;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use ReflectionMethod;
 
 #[CoversClass(Horde_ActiveSync_Request_Sync::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class SyncTimeBudgetTest extends TestCase
 {
     public function testGetSyncConfigReturnsConfiguredValues()
@@ -165,9 +167,15 @@ class SyncTimeBudgetTest extends TestCase
 
     protected function _driverWithSyncConfig(array $sync = [])
     {
+        $abstractMethods = array_map(
+            static fn(ReflectionMethod $method): string => $method->getName(),
+            (new ReflectionClass(Horde_ActiveSync_Driver_Base::class))
+                ->getMethods(ReflectionMethod::IS_ABSTRACT)
+        );
         $driver = $this->getMockBuilder(Horde_ActiveSync_Driver_Base::class)
             ->disableOriginalConstructor()
-            ->getMockForAbstractClass();
+            ->onlyMethods($abstractMethods)
+            ->getMock();
 
         $params = (new ReflectionClass(Horde_ActiveSync_Driver_Base::class))
             ->getProperty('_params');

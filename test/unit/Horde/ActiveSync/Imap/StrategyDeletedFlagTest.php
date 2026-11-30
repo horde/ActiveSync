@@ -25,6 +25,7 @@ use PHPUnit\Framework\TestCase;
  * the client instead of being synced as live mail.
  * @coversNothing
  */
+#[PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class Horde_ActiveSync_Imap_StrategyDeletedFlagTest extends TestCase
 {
     public function testModseqTrackedMessageGainingDeletedFlagIsRemoved(): void

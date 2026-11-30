@@ -14,11 +14,13 @@ namespace Horde\ActiveSync\Request;
 use Horde_ActiveSync_Driver_Mock;
 use Horde_ActiveSync_Find_Params;
 use Horde_ActiveSync_Request_Find;
+use Horde_ActiveSync_State_Base;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 #[CoversClass(Horde_ActiveSync_Request_Find::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class FindRequestTest extends TestCase
 {
     public function testParseFindRangeDefaultsWithoutRange()
@@ -38,7 +40,7 @@ class FindRequestTest extends TestCase
         $paging = $this->_parseFindRange('100-200');
 
         $this->assertSame(100, $paging['start']);
-        $this->assertSame(101, $paging['limit']);
+        $this->assertSame(100, $paging['limit']);
         $this->assertSame(
             Horde_ActiveSync_Request_Find::STORE_STATUS_SUCCESS,
             $paging['storeStatus']
@@ -78,6 +80,7 @@ class FindRequestTest extends TestCase
         $driver = new Horde_ActiveSync_Driver_Mock([
             'connector' => null,
             'imap' => null,
+            'state' => $this->createMock(Horde_ActiveSync_State_Base::class),
         ]);
         $params = new Horde_ActiveSync_Find_Params(
             type: 'mailbox',

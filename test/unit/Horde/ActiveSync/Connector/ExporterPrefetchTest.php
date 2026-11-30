@@ -24,6 +24,7 @@ use ReflectionClass;
 /**
  * @coversNothing
  */
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class ExporterPrefetchTest extends TestCase
 {
     /**

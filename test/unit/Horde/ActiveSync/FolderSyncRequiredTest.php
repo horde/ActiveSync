@@ -23,6 +23,7 @@ use ReflectionMethod;
 use ReflectionProperty;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class FolderSyncRequiredTest extends TestCase
 {
     public function testSyncCacheFolderSyncRequiredCounter()

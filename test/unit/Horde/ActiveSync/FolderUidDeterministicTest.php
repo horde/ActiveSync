@@ -16,19 +16,33 @@ use Horde_ActiveSync_Driver_Base;
 use Horde_ActiveSync_State_Base;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 use ReflectionMethod;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class FolderUidDeterministicTest extends TestCase
 {
+    private function driverWithState(Horde_ActiveSync_State_Base $state): Horde_ActiveSync_Driver_Base
+    {
+        $abstractMethods = array_map(
+            static fn(ReflectionMethod $method): string => $method->getName(),
+            (new ReflectionClass(Horde_ActiveSync_Driver_Base::class))
+                ->getMethods(ReflectionMethod::IS_ABSTRACT)
+        );
+
+        return $this->getMockBuilder(Horde_ActiveSync_Driver_Base::class)
+            ->setConstructorArgs([['state' => $state]])
+            ->onlyMethods($abstractMethods)
+            ->getMock();
+    }
+
     public function testFolderUidIsDeterministicForRepeatedLookups()
     {
         $state = $this->createMock(Horde_ActiveSync_State_Base::class);
         $state->method('getFolderUidToBackendIdMap')->willReturn([]);
 
-        $driver = $this->getMockBuilder(Horde_ActiveSync_Driver_Base::class)
-            ->setConstructorArgs([['state' => $state]])
-            ->getMockForAbstractClass();
+        $driver = $this->driverWithState($state);
 
         $method = new ReflectionMethod(Horde_ActiveSync_Driver_Base::class, '_getFolderUidForBackendId');
         $method->setAccessible(true);
@@ -50,12 +64,8 @@ class FolderUidDeterministicTest extends TestCase
         $method = new ReflectionMethod(Horde_ActiveSync_Driver_Base::class, '_getFolderUidForBackendId');
         $method->setAccessible(true);
 
-        $driverA = $this->getMockBuilder(Horde_ActiveSync_Driver_Base::class)
-            ->setConstructorArgs([['state' => $state]])
-            ->getMockForAbstractClass();
-        $driverB = $this->getMockBuilder(Horde_ActiveSync_Driver_Base::class)
-            ->setConstructorArgs([['state' => $state]])
-            ->getMockForAbstractClass();
+        $driverA = $this->driverWithState($state);
+        $driverB = $this->driverWithState($state);
 
         $contactBackendId = Horde_ActiveSync::CLASS_CONTACTS . ':42';
         $uidA = $method->invoke(
@@ -82,9 +92,7 @@ class FolderUidDeterministicTest extends TestCase
             'INBOX' => 'F85953279',
         ]);
 
-        $driver = $this->getMockBuilder(Horde_ActiveSync_Driver_Base::class)
-            ->setConstructorArgs([['state' => $state]])
-            ->getMockForAbstractClass();
+        $driver = $this->driverWithState($state);
 
         $method = new ReflectionMethod(Horde_ActiveSync_Driver_Base::class, '_getFolderUidForBackendId');
         $method->setAccessible(true);

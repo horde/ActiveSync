@@ -21,6 +21,7 @@ use ReflectionClass;
 /**
  * @coversNothing
  */
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class StateSqlPreservePendingTest extends TestCase
 {
     public function testPreservePendingKeepsSyncPendingBlob()

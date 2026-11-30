@@ -41,6 +41,7 @@ class Horde_ActiveSync_Driver_Mock extends Horde_ActiveSync_Driver_Base
     protected $_auth;
     protected $_connector;
     protected $_imap;
+    protected $_folders = [];
     protected $_displayMap = [
         self::APPOINTMENTS_FOLDER_UID => 'Calendar',
         self::CONTACTS_FOLDER_UID     => 'Contacts',

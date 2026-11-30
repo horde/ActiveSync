@@ -129,7 +129,7 @@ class ImapAdapterTest extends TestCase
         // Exactly ONE status call for both folders (the batched prefetch).
         $imap_client->expects($this->once())
             ->method('status')
-            ->with($this->isType('array'))
+            ->with($this->isArray())
             ->willReturn([
                 'INBOX' => [
                     Horde_ActiveSync_Folder_Imap::HIGHESTMODSEQ => 600,

@@ -20,6 +20,7 @@ use Horde_ActiveSync_Message_Mail;
 use Horde_ActiveSync_Message_MeetingRequest;
 use Horde_Log_Handler_Null;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -130,9 +131,7 @@ class EasMessageBuilderMeetingRequestTest extends TestCase
         $this->assertSame(Horde_ActiveSync_Message_Mail::CLASS_MEETING_CANCELED, $message->messageclass);
     }
 
-    /**
-     * @dataProvider replyProvider
-     */
+    #[DataProvider('replyProvider')]
     public function testReplyMapsParticipationStatus(string $partstat, string $expectedClass): void
     {
         $message = $this->build($this->calendar(
@@ -172,9 +171,7 @@ class EasMessageBuilderMeetingRequestTest extends TestCase
         $this->assertEmpty($message->contentclass);
     }
 
-    /**
-     * @dataProvider unusableCalendarProvider
-     */
+    #[DataProvider('unusableCalendarProvider')]
     public function testUnusableCalendarLeavesTheMailUntouched(string $ics): void
     {
         $message = $this->build($ics);

@@ -25,6 +25,7 @@ use Horde_ActiveSync_Message_Recurrence;
 use ReflectionMethod;
 
 #[CoversNothing]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class AppointmentTest extends TestCase
 {
     protected $_oldtz;

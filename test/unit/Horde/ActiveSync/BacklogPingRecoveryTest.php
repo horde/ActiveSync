@@ -30,6 +30,7 @@ use ReflectionProperty;
 
 #[CoversClass(Horde_ActiveSync_Collections::class)]
 #[CoversClass(Horde_ActiveSync_SyncCache::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class BacklogPingRecoveryTest extends TestCase
 {
     private const COLLECTION_ID = 'F1234abcd';

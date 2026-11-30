@@ -25,6 +25,7 @@ use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 
 #[CoversClass(Horde_ActiveSync_Collections::class)]
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class PingCollectionLockContentionTest extends TestCase
 {
     private const COLLECTION_ID = 'F1234abcd';

@@ -31,6 +31,7 @@ use ReflectionClass;
 /**
  * @coversNothing
  */
+#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class RowLockTest extends TestCase
 {
     public function testReadStateRowSelectsForUpdateAndCommitsImmediately()
