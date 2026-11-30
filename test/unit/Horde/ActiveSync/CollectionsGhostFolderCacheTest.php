@@ -80,7 +80,6 @@ class CollectionsGhostFolderCacheTest extends TestCase
     protected function _cache(Horde_ActiveSync_Collections $collections): Horde_ActiveSync_SyncCache
     {
         $prop = new ReflectionProperty(Horde_ActiveSync_Collections::class, '_cache');
-        $prop->setAccessible(true);
 
         return $prop->getValue($collections);
     }

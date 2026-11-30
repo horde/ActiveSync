@@ -210,7 +210,6 @@ class ReadonlyLoadStateTest extends TestCase
     {
         $reflection = new ReflectionClass($object);
         $prop = $reflection->getProperty($property);
-        $prop->setAccessible(true);
 
         return $prop->getValue($object);
     }
@@ -219,7 +218,6 @@ class ReadonlyLoadStateTest extends TestCase
     {
         $reflection = new ReflectionClass($object);
         $prop = $reflection->getProperty($property);
-        $prop->setAccessible(true);
         $prop->setValue($object, $value);
     }
 }

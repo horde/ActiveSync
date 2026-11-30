@@ -234,7 +234,6 @@ class RowLockTest extends TestCase
     {
         $ref = new ReflectionClass($object);
         $prop = $ref->getProperty($name);
-        $prop->setAccessible(true);
         $prop->setValue($object, $value);
     }
 
@@ -242,7 +241,6 @@ class RowLockTest extends TestCase
     {
         $ref = new ReflectionClass($object);
         $method = $ref->getMethod($name);
-        $method->setAccessible(true);
         return $method;
     }
 }

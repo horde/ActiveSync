@@ -19,7 +19,6 @@ class CutOffDateTest extends TestCase
     protected function _cutOffDate($filtertype)
     {
         $method = new ReflectionMethod(Horde_ActiveSync_State_Base::class, '_getCutOffDate');
-        $method->setAccessible(true);
 
         return $method->invoke(null, $filtertype);
     }

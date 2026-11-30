@@ -306,7 +306,6 @@ class SyncStreamingTest extends TestCase
             ],
         ] as $property => $value) {
             $prop = $ref->getProperty($property);
-            $prop->setAccessible(true);
             $prop->setValue($sync, $value);
         }
 
@@ -319,7 +318,6 @@ class SyncStreamingTest extends TestCase
         ];
 
         $method = $ref->getMethod('_runDeferredSyncCommands');
-        $method->setAccessible(true);
         $collectionArgs = [&$collection];
         $method->invokeArgs($sync, $collectionArgs);
 
@@ -338,7 +336,6 @@ class SyncStreamingTest extends TestCase
 
         // Queue consumed.
         $deferredProp = $ref->getProperty('_deferredCommands');
-        $deferredProp->setAccessible(true);
         $this->assertSame([], $deferredProp->getValue($sync));
 
         // One keep-alive per imported command reached the output stream
@@ -363,12 +360,10 @@ class SyncStreamingTest extends TestCase
             '_lastKeepAlive' => microtime(true),
         ] as $property => $value) {
             $prop = $ref->getProperty($property);
-            $prop->setAccessible(true);
             $prop->setValue($sync, $value);
         }
 
         $method = $ref->getMethod('_emitKeepAlive');
-        $method->setAccessible(true);
         $emitted = 0;
         for ($i = 0; $i < 200; $i++) {
             $emitted += $method->invoke($sync);
@@ -382,7 +377,6 @@ class SyncStreamingTest extends TestCase
         // Backdate the last keep-alive beyond the interval: exactly one
         // token is emitted, then the throttle closes again.
         $prop = $ref->getProperty('_lastKeepAlive');
-        $prop->setAccessible(true);
         $prop->setValue($sync, microtime(true) - 16);
         $emitted = 0;
         for ($i = 0; $i < 200; $i++) {
@@ -398,7 +392,6 @@ class SyncStreamingTest extends TestCase
 
         $collection = ['id' => 'F1'];
         $method = $ref->getMethod('_runDeferredSyncCommands');
-        $method->setAccessible(true);
         $collectionArgs = [&$collection];
         $method->invokeArgs($sync, $collectionArgs);
 
@@ -447,7 +440,6 @@ class SyncStreamingTest extends TestCase
         $sync = $this->_syncRequestWithoutConstructor();
         $ref = new ReflectionClass($sync);
         $loggerProp = $ref->getProperty('_logger');
-        $loggerProp->setAccessible(true);
         $loggerProp->setValue(
             $sync,
             new Horde_ActiveSync_Log_Logger(new Horde_Log_Handler_Null())
@@ -490,7 +482,6 @@ class SyncStreamingTest extends TestCase
         $sync = $this->_syncRequestWithoutConstructor();
         $ref = new ReflectionClass($sync);
         $loggerProp = $ref->getProperty('_logger');
-        $loggerProp->setAccessible(true);
         $loggerProp->setValue(
             $sync,
             new Horde_ActiveSync_Log_Logger(new Horde_Log_Handler_Null())
@@ -573,7 +564,6 @@ class SyncStreamingTest extends TestCase
             ],
         ] as $property => $value) {
             $prop = $ref->getProperty($property);
-            $prop->setAccessible(true);
             $prop->setValue($sync, $value);
         }
 
@@ -586,7 +576,6 @@ class SyncStreamingTest extends TestCase
         ];
 
         $method = $ref->getMethod('_runDeferredSyncCommands');
-        $method->setAccessible(true);
         $collectionArgs = [&$collection];
         $method->invokeArgs($sync, $collectionArgs);
 
@@ -618,7 +607,6 @@ class SyncStreamingTest extends TestCase
     {
         $ref = new ReflectionClass($object);
         $method = $ref->getMethod($method);
-        $method->setAccessible(true);
         return $method->invokeArgs($object, $args);
     }
 }

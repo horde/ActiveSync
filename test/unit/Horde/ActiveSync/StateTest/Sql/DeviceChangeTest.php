@@ -431,7 +431,6 @@ class DeviceChangeTest extends TestCase
     {
         $ref = new ReflectionClass($object);
         $prop = $ref->getProperty($name);
-        $prop->setAccessible(true);
         return $prop->getValue($object);
     }
 
@@ -439,7 +438,6 @@ class DeviceChangeTest extends TestCase
     {
         $ref = new ReflectionClass($object);
         $prop = $ref->getProperty($name);
-        $prop->setAccessible(true);
         $prop->setValue($object, $value);
     }
 }

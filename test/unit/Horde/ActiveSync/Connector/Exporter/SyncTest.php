@@ -300,13 +300,10 @@ class SyncTest extends TestCase
         $device = new Horde_ActiveSync_Device($state);
         $device->version = $clientVersion;
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');
-        $deviceRef->setAccessible(true);
         $deviceRef->setValue(null, $device);
         $versionRef = new ReflectionProperty(Horde_ActiveSync::class, '_version');
-        $versionRef->setAccessible(true);
         $versionRef->setValue(null, $clientVersion);
         $loggerRef = new ReflectionProperty(Horde_ActiveSync::class, '_logger');
-        $loggerRef->setAccessible(true);
         $loggerRef->setValue(null, $logger);
 
         $exporter = new Horde_ActiveSync_Connector_Exporter_Sync($server, $encoder);
@@ -493,15 +490,12 @@ class SyncTest extends TestCase
     protected function tearDown(): void
     {
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');
-        $deviceRef->setAccessible(true);
         $deviceRef->setValue(null, null);
 
         $versionRef = new ReflectionProperty(Horde_ActiveSync::class, '_version');
-        $versionRef->setAccessible(true);
         $versionRef->setValue(null, null);
 
         $loggerRef = new ReflectionProperty(Horde_ActiveSync::class, '_logger');
-        $loggerRef->setAccessible(true);
         $loggerRef->setValue(null, null);
 
         parent::tearDown();

@@ -48,14 +48,12 @@ class SyncTimeBudgetTest extends TestCase
         $ref = new ReflectionClass($exporter);
 
         $changesProp = $ref->getProperty('_changes');
-        $changesProp->setAccessible(true);
         $changesProp->setValue($exporter, [
             ['id' => '1', 'type' => Horde_ActiveSync::CHANGE_TYPE_CHANGE],
             ['id' => '2', 'type' => Horde_ActiveSync::CHANGE_TYPE_CHANGE],
         ]);
 
         $stepProp = $ref->getProperty('_step');
-        $stepProp->setAccessible(true);
         $stepProp->setValue($exporter, 0);
 
         $this->assertTrue($exporter->hasPendingChanges());
@@ -179,7 +177,6 @@ class SyncTimeBudgetTest extends TestCase
 
         $params = (new ReflectionClass(Horde_ActiveSync_Driver_Base::class))
             ->getProperty('_params');
-        $params->setAccessible(true);
         $params->setValue($driver, ['sync' => $sync]);
 
         return $driver;
@@ -201,7 +198,6 @@ class SyncTimeBudgetTest extends TestCase
     {
         $ref = new ReflectionClass($object);
         $method = $ref->getMethod($method);
-        $method->setAccessible(true);
         return $method->invokeArgs($object, $args);
     }
 }

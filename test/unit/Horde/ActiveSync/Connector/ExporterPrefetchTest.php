@@ -160,7 +160,6 @@ class ExporterPrefetchTest extends TestCase
         $this->_setProperty($exporter, '_step', $step);
         $reflection = new ReflectionClass($exporter);
         $method = $reflection->getMethod('_getChangeMessage');
-        $method->setAccessible(true);
 
         return $method->invoke($exporter, $change);
     }
@@ -169,7 +168,6 @@ class ExporterPrefetchTest extends TestCase
     {
         $reflection = new ReflectionClass($object);
         $prop = $reflection->getProperty($property);
-        $prop->setAccessible(true);
         $prop->setValue($object, $value);
     }
 }

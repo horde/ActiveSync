@@ -45,7 +45,6 @@ class FolderUidDeterministicTest extends TestCase
         $driver = $this->driverWithState($state);
 
         $method = new ReflectionMethod(Horde_ActiveSync_Driver_Base::class, '_getFolderUidForBackendId');
-        $method->setAccessible(true);
 
         $inbox = $method->invoke($driver, 'INBOX', Horde_ActiveSync::FOLDER_TYPE_INBOX);
         $again = $method->invoke($driver, 'INBOX', Horde_ActiveSync::FOLDER_TYPE_INBOX);
@@ -62,7 +61,6 @@ class FolderUidDeterministicTest extends TestCase
         $state->method('getFolderUidToBackendIdMap')->willReturn([]);
 
         $method = new ReflectionMethod(Horde_ActiveSync_Driver_Base::class, '_getFolderUidForBackendId');
-        $method->setAccessible(true);
 
         $driverA = $this->driverWithState($state);
         $driverB = $this->driverWithState($state);
@@ -95,7 +93,6 @@ class FolderUidDeterministicTest extends TestCase
         $driver = $this->driverWithState($state);
 
         $method = new ReflectionMethod(Horde_ActiveSync_Driver_Base::class, '_getFolderUidForBackendId');
-        $method->setAccessible(true);
 
         $this->assertSame(
             'F85953279',

@@ -80,21 +80,18 @@ class MailMapChangeAppliedTest extends TestCase
         $ref = new ReflectionClass($state);
 
         $logger = $ref->getProperty('_logger');
-        $logger->setAccessible(true);
         $logger->setValue(
             $state,
             new Horde_ActiveSync_Log_Logger(new Horde_Log_Handler_Null())
         );
 
         $device = $ref->getProperty('_deviceInfo');
-        $device->setAccessible(true);
         $device->setValue($state, (object) [
             'id' => 'device',
             'user' => 'alice@example.com',
         ]);
 
         $collection = $ref->getProperty('_collection');
-        $collection->setAccessible(true);
         $collection->setValue($state, [
             'id' => 'Fmail',
             'serverid' => 'INBOX',

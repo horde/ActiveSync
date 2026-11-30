@@ -36,7 +36,6 @@ class MoveItemsFolderGoneTest extends TestCase
     protected function tearDown(): void
     {
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');
-        $deviceRef->setAccessible(true);
         $deviceRef->setValue(null, null);
         parent::tearDown();
     }
@@ -66,7 +65,6 @@ class MoveItemsFolderGoneTest extends TestCase
         $fixture->decoder->readWbxmlHeader();
 
         $method = new ReflectionMethod(Horde_ActiveSync_Request_MoveItems::class, '_handle');
-        $method->setAccessible(true);
         $this->assertTrue($method->invoke($fixture->handler));
 
         $response = $this->_decodeMoveItemsResponse(
@@ -102,7 +100,6 @@ class MoveItemsFolderGoneTest extends TestCase
         $fixture->decoder->readWbxmlHeader();
 
         $method = new ReflectionMethod(Horde_ActiveSync_Request_MoveItems::class, '_handle');
-        $method->setAccessible(true);
         $this->assertTrue($method->invoke($fixture->handler));
 
         $response = $this->_decodeMoveItemsResponse(
@@ -153,7 +150,6 @@ class MoveItemsFolderGoneTest extends TestCase
         $device->id = 'TESTDEVICE';
         $device->version = Horde_ActiveSync::VERSION_SIXTEENONE;
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');
-        $deviceRef->setAccessible(true);
         $deviceRef->setValue(null, $device);
 
         $handler = new Horde_ActiveSync_Request_MoveItems($server);

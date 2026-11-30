@@ -94,11 +94,9 @@ class FolderSyncRequiredTest extends TestCase
             ->getMock();
 
         $collectionsProp = new ReflectionProperty($handler, '_collections');
-        $collectionsProp->setAccessible(true);
         $collectionsProp->setValue($handler, $collections);
 
         $method = new ReflectionMethod(Horde_ActiveSync_Request_Sync::class, '_resolveFolderSyncRequiredStatus');
-        $method->setAccessible(true);
 
         $this->assertSame(
             Horde_ActiveSync_Request_Sync::STATUS_SUCCESS,
@@ -123,11 +121,9 @@ class FolderSyncRequiredTest extends TestCase
             ->getMock();
 
         $collectionsProp = new ReflectionProperty($handler, '_collections');
-        $collectionsProp->setAccessible(true);
         $collectionsProp->setValue($handler, $collections);
 
         $method = new ReflectionMethod(Horde_ActiveSync_Request_Ping::class, '_resolveFolderSyncRequiredStatus');
-        $method->setAccessible(true);
 
         $this->assertSame(
             Horde_ActiveSync_Request_Ping::STATUS_SERVERERROR,

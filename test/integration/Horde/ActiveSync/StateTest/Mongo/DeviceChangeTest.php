@@ -260,7 +260,6 @@ namespace Horde\ActiveSync\StateTest\Mongo {
         {
             $ref = new ReflectionClass($state);
             $method = $ref->getMethod('_loadState');
-            $method->setAccessible(true);
             $method->invoke($state);
         }
 
@@ -286,7 +285,6 @@ namespace Horde\ActiveSync\StateTest\Mongo {
         {
             $ref = new ReflectionClass($object);
             $prop = $ref->getProperty($name);
-            $prop->setAccessible(true);
             $prop->setValue($object, $value);
         }
 
@@ -294,7 +292,6 @@ namespace Horde\ActiveSync\StateTest\Mongo {
         {
             $ref = new ReflectionClass($object);
             $prop = $ref->getProperty($name);
-            $prop->setAccessible(true);
             return $prop->getValue($object);
         }
     }

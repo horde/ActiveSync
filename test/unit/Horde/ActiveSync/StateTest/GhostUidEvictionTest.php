@@ -104,7 +104,6 @@ class GhostUidEvictionTest extends TestCase
 
         $ref = new ReflectionClass($state);
         $method = $ref->getMethod('_acknowledgeExportedChange');
-        $method->setAccessible(true);
         $method->invoke(
             $state,
             Horde_ActiveSync::CHANGE_TYPE_DELETE,
@@ -120,7 +119,6 @@ class GhostUidEvictionTest extends TestCase
 
         $ref = new ReflectionClass($state);
         $method = $ref->getMethod('_acknowledgeExportedChange');
-        $method->setAccessible(true);
         $method->invoke(
             $state,
             Horde_ActiveSync::CHANGE_TYPE_CHANGE,
@@ -179,7 +177,6 @@ class GhostUidEvictionTest extends TestCase
             ],
         ] as $property => $value) {
             $prop = $ref->getProperty($property);
-            $prop->setAccessible(true);
             $prop->setValue($state, $value);
         }
 
@@ -190,7 +187,6 @@ class GhostUidEvictionTest extends TestCase
     {
         $ref = new ReflectionClass($state);
         $method = $ref->getMethod('_injectGhostUidDeletions');
-        $method->setAccessible(true);
         $method->invoke($state);
     }
 
@@ -198,7 +194,6 @@ class GhostUidEvictionTest extends TestCase
     {
         $ref = new ReflectionClass(Horde_ActiveSync_State_Base::class);
         $prop = $ref->getProperty('_changes');
-        $prop->setAccessible(true);
 
         return $prop->getValue($state);
     }

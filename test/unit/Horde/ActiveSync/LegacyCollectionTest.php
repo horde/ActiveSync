@@ -41,7 +41,6 @@ class LegacyCollectionTest extends TestCase
     protected function tearDown(): void
     {
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');
-        $deviceRef->setAccessible(true);
         $deviceRef->setValue(null, null);
         parent::tearDown();
     }
@@ -231,7 +230,6 @@ class LegacyCollectionTest extends TestCase
         $device->id = 'TESTDEVICE';
         $device->version = Horde_ActiveSync::VERSION_TWELVEONE;
         $deviceRef = new ReflectionProperty(Horde_ActiveSync::class, '_device');
-        $deviceRef->setAccessible(true);
         $deviceRef->setValue(null, $device);
 
         $handler = new Horde_ActiveSync_Request_LegacyCollection($server);

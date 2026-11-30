@@ -281,7 +281,6 @@ class FolderUidMapPersistenceTest extends TestCase
         $device->id = 'device';
         $device->user = 'user';
         $prop = new ReflectionProperty(Horde_ActiveSync_State_Base::class, '_deviceInfo');
-        $prop->setAccessible(true);
         $prop->setValue($state, $device);
 
         $this->assertSame(

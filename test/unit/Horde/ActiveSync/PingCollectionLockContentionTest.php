@@ -77,7 +77,6 @@ class PingCollectionLockContentionTest extends TestCase
         $collections->expects($this->never())->method('setGetChangesFlag');
 
         $property = new ReflectionProperty(Horde_ActiveSync_Collections::class, '_collections');
-        $property->setAccessible(true);
         $property->setValue($collections, [
             self::COLLECTION_ID => [
                 'id' => self::COLLECTION_ID,

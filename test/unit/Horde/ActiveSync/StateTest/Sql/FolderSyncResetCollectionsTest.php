@@ -339,7 +339,6 @@ class FolderSyncResetCollectionsTest extends TestCase
     protected function _loadedCollections(Horde_ActiveSync_Collections $collections)
     {
         $property = new ReflectionProperty(Horde_ActiveSync_Collections::class, '_collections');
-        $property->setAccessible(true);
 
         return $property->getValue($collections);
     }
@@ -360,7 +359,6 @@ class FolderSyncResetCollectionsTest extends TestCase
             $reflection = $reflection->getParentClass();
         }
         $property = $reflection->getProperty($name);
-        $property->setAccessible(true);
         $property->setValue($object, $value);
     }
 }
