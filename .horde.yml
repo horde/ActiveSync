@@ -51,8 +51,8 @@ dependencies:
       horde/db: ^3
       horde/imap_client: ^3
 autoload:
-  psr-0:
-    Horde_ActiveSync: lib/
+  classmap:
+    - lib/
   psr-4:
     Horde\ActiveSync\: src/
 autoload-dev:
