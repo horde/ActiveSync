@@ -1,4 +1,19 @@
 ---
+3.3.1:
+  api: 3.3.1
+  state:
+    release: stable
+    api: stable
+  date: 2026-12-02
+  license:
+    identifier: GPL-2.0-only
+    uri: https://spdx.org/licenses/GPL-2.0-only.html
+  notes: |-
+    fix: Use classmap autoloader for lib/
+    fix(activesync): keep collection synckeys across FolderSync synckey=0
+    chore(activesync): leave generated composer.json untouched
+    fix(activesync): declare src/ autoload in .horde.yml
+    fix(activesync): restore PSR-4 autoload for src/
 3.3.0:
   api: 3.3.0
   state:
