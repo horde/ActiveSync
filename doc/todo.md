@@ -1,16 +1,71 @@
 # ActiveSync TODO
 
-Last reviewed: 2026-07-24
+Last reviewed: 2026-12-14
 
 This file tracks **remaining** work. For what the library already supports,
 see the doc index in the package `README.md` — in particular
 [`protocol-versions.md`](protocol-versions.md) (versions, commands, per-version
 behaviour) and [`configuration.md`](configuration.md) (deployment setup).
 
-Items are grouped by intent. The **Horde 6 / FRAMEWORK_6_1** section is a
-breaking-change roadmap — do not implement those entries on the
-FRAMEWORK_6_0 / 3.x line.
+Items are grouped by release target:
 
+- **Horde 6.1 / FRAMEWORK_6_1 (3.4.x)** — the line currently being released.
+  Only additive, backward-compatible work lands here.
+- **Horde 6.2 (next major of this library)** — the breaking-change roadmap.
+  Do not implement those entries on FRAMEWORK_6_0 or FRAMEWORK_6_1.
+- **Deferred** — no release target.
+
+Status as of this review: `FRAMEWORK_6_1` was opened at 3.4.0-alpha and
+differs from `FRAMEWORK_6_0` only in CI/tooling (PHP 8.1 support dropped,
+php-cs-fixer, dynamic-property fixes) plus the bugfixes that are backported
+to both lines. None of the 6.2 roadmap below has been started; `src/` holds
+only the `Ops` health model and the `Calendar` time resolver.
+
+## Horde 6.1 / FRAMEWORK_6_1 (3.4.x) — additive only
+
+Rule for this section: nothing here may change wire behaviour, persisted
+state, or the public API in a way that breaks a FRAMEWORK_6_0 backend. The
+structural refactor is a 6.2 item; a half-built parallel stack must not ship
+in a minor.
+
+### Done for 3.4.0
+
+- **Deprecation annotations** (`@deprecated since 3.4.0`) on the API surface
+  the 6.2 refactor replaces, so backend authors get notice one release ahead:
+  - `Horde_Controller_Request_Http` as constructor parameter, `$request`
+    property, and `__get('request')` on `Horde_ActiveSync` → `horde/http`
+    (PSR-7) request object.
+  - Static `Horde_ActiveSync::$_logger`, `$_version`, `$_device` →
+    per-request values / injected logger.
+  - `Horde_ActiveSync::_wrapLogger()` and the `Horde_Log_Logger` return type
+    of `Horde_ActiveSync_Interface_LoggerFactory::create()` → PSR-3
+    `Psr\Log\LoggerInterface`.
+  - `Horde_ActiveSync_State_Base::listDevices()` returning storage field
+    hashes → `Horde_ActiveSync_Device` objects.
+  - SMS phantom ids (`IGNORESMS_*`) in
+    `Horde_ActiveSync_Connector_Importer::importMessageChange()` → backend
+    opt-in.
+  - Class-level notice on `Horde_ActiveSync` that the WBXML tag constants
+    follow legacy Z-Push naming and will move to MS-AS*-named codepage
+    classes.
+- **`Horde_ActiveSync_Exception_Protocol`** as the common parent for
+  protocol-level failures (`Horde_ActiveSync_Exception_InvalidRequest` is the
+  first subtype). Additive: every protocol exception is still a
+  `Horde_ActiveSync_Exception`, so existing catch blocks are unaffected.
+  Named after the existing `Horde_ActiveSync_Exception_*` convention rather
+  than the `Horde_ActiveSync_Protocol_Exception` spelling used in earlier
+  revisions of this file. Further tightening of the hierarchy (moving
+  WBXML decode errors and unsupported-command paths onto the new type) is
+  part of the 6.2 *Protocol and class layout* work.
+
+### Open for 3.4.x (only if a concrete need appears)
+
+- Accept a `horde/http` `ServerRequest` *alongside* `Horde_Controller_Request_Http`
+  through a thin adapter, so `horde/rpc` can move first. `horde/controller`
+  is already only a **dev** dependency of this library; the runtime type is
+  supplied by `horde/rpc`.
+- SMS passthrough with backend opt-in (default stays "ignore"; four call
+  sites in `Connector_Importer`). No known client demand.
 
 ## Deferred (low priority or no known client)
 
@@ -34,6 +89,13 @@ FRAMEWORK_6_0 / 3.x line.
   Outlook weekly-series traffic. Documented in `doc/protocol-versions.md`
   (Tasks section).
 
+- **Opaque (random) UIDs for new foldermap entries**
+
+  Deterministic UID derivation (#81) remains the generator; the persistent
+  `foldermap` (#87) makes it a safety net only. Switching new entries to
+  opaque UIDs has no user-visible gain and touches persisted state, so it
+  waits for the 6.2 storage refactor if it happens at all.
+
 ## Operations and monitoring (implemented across packages)
 
 The shared, storage-independent health evaluator and DTOs live in this
@@ -41,22 +103,27 @@ library. The fleet snapshot service lives in `horde/core`; the
 `horde-activesync` CLI and ActiveSync Administration page live in
 `horde/horde` (the `horde/base` repository). See
 [`ops-monitor.md`](ops-monitor.md) for the health model and operator cookbook.
+Epic [#99](https://github.com/horde/ActiveSync/issues/99) tracked this and
+can be closed.
 
-## Horde 6 / FRAMEWORK_6_1 (breaking changes — planned refactor)
+## Horde 6.2 (breaking changes — planned refactor)
 
-Do not start these ad hoc on FRAMEWORK_6_0. Each item touches public API
-surface, persisted state, or both. Target branch: **FRAMEWORK_6_1**.
+Do not start these ad hoc on FRAMEWORK_6_0 or FRAMEWORK_6_1. Each item
+touches public API surface, persisted state, or both. Target: the branch
+that opens for the next major release of this library after 6.1 ships.
 
 ### Approach and instructions (agreed 2026-07)
 
 Co-maintainer agreement for the larger reworks:
 
-1. **Branch:** land this work on **FRAMEWORK_6_1**, not FRAMEWORK_6_0.
+1. **Branch:** land this work on the next-major branch, not on a release
+   line that is already in alpha/stable.
 2. **Build in `src/` first:** establish the clean PSR-4 architecture under
    `src/` (`Horde\ActiveSync\...`) as the primary implementation.
 3. **Leave `lib/` alone:** do not rewrite or migrate the legacy
    `Horde_ActiveSync_*` classmap tree in lockstep. Keep `lib/` stable so
-   FRAMEWORK_6_0 / 3.x consumers and the interim path stay untouched.
+   FRAMEWORK_6_0 / FRAMEWORK_6_1 consumers and the interim path stay
+   untouched.
 4. **Feature switch:** when the `src/` stack is ready, introduce it behind a
    toggle (config / feature flag) so deployments can switch between the
    legacy `lib/` path and the new `src/` path. Make the cutover reversible
@@ -74,25 +141,30 @@ Practical rules while implementing:
   needed).
 - Document the flag name and default (legacy until explicitly enabled) when
   the switch lands.
+- The `@deprecated since 3.4.0` annotations listed under *Horde 6.1* mark
+  the surface this refactor removes; keep them in sync when the scope
+  changes.
 
 ### Architectural direction (review note, 2026-06-24)
 
 Larger refactor work should land together with these baseline changes rather
 than as isolated class extractions — still under the Approach above (`src/`
-first, `lib/` untouched, feature-switch cutover on FRAMEWORK_6_1):
+first, `lib/` untouched, feature-switch cutover):
 
 - Replace `horde/controller` (`Horde_Controller_Request_Http`) with
-  `horde/http` request and response objects.
+  `horde/http` request and response objects. The `horde/http` package on
+  FRAMEWORK_6_1 already provides `ServerRequest` / `Response`.
 - PSR-4 class names throughout (`Horde\ActiveSync\...`) instead of
   underscore-separated `Horde_ActiveSync_*`.
-- PSR-3 logging via `Horde\Log\Logger` instead of `Horde_Log_Logger`.
+- PSR-3 logging via `Horde\Log\Logger` instead of `Horde_Log_Logger`
+  (available on FRAMEWORK_6_1).
 - Move from inheritance-based extension (subclass `Driver_Base`,
   `Connector`, etc.) to pluggable subsystem implementations behind
   interfaces, so backends compose collaborators instead of overriding
   protected methods.
 
 The existing entries below predate this framing and should be folded into it
-when work proceeds on FRAMEWORK_6_1.
+when work proceeds:
 
 - Horde\ActiveSync owns the backend/repository interfaces and null implementations.
 - On a case-by-case basis, Horde\ActiveSync also owns default implementations as makes sense. These are marked final and reusable code is exposed as traits.
@@ -111,23 +183,25 @@ when work proceeds on FRAMEWORK_6_1.
 
 - Consolidate non-protocol constants into a dedicated class.
 - Rename WBXML tag constants to match MS-AS* document names (today many follow
-  legacy Z-Push naming).
+  legacy Z-Push naming; deprecation notice on `Horde_ActiveSync` since 3.4.0).
 - Decouple WBXML codepage tables from `Horde_ActiveSync_Wbxml_Encoder` /
   `Decoder` into separate classes.
 - Add field-definition metadata (e.g. maximum encoded size) on message maps.
-- Introduce `Horde_ActiveSync_Protocol_Exception` and tighten the exception
-  hierarchy.
+- Tighten the exception hierarchy on top of
+  `Horde_ActiveSync_Exception_Protocol` (3.4.0): route WBXML decode errors,
+  unsupported commands, and MS-ASCMD violations through protocol subtypes;
+  keep storage/backend failures outside it.
 
 ### Request / response pipeline
 
 - Split request parsing from handling (`Request_Parser` +
   `Request_Handler`); stream large inbound bodies instead of buffering.
-- Replace `Horde_Controller_Request_Http` with a library-local HTTP request
+- Replace `Horde_Controller_Request_Http` with a `horde/http` request
   object; add a matching response object and move header logic out of
-  `Horde_Rpc_ActiveSync`.
-- **Interim (FRAMEWORK_6_0):** Sync-only chunked streaming in
-  `Horde_Rpc_ActiveSync` ([#83](https://github.com/horde/ActiveSync/issues/83));
-  full `horde/http` response object remains Horde 6.
+  `Horde_Rpc_ActiveSync`. Sync-only chunked streaming in
+  `Horde_Rpc_ActiveSync` ([#83](https://github.com/horde/ActiveSync/issues/83))
+  and streamed Search ([#105](https://github.com/horde/ActiveSync/pull/105))
+  are the shipped interim; the response object generalises them.
 - Move non-server helpers out of `Horde_ActiveSync` (truncation helpers,
   version negotiation utilities, etc.).
 - Leverage horde/version
@@ -137,23 +211,28 @@ when work proceeds on FRAMEWORK_6_1.
 - Rename `Horde_ActiveSync_State_*` to `Horde_ActiveSync_Storage_*` (or
   extract a storage layer) — these classes already manage more than sync keys.
 - Return `Horde_ActiveSync_Device` objects from `listDevices()` instead
-  of SQL field hashes; accept device property names in filters.
+  of SQL field hashes; accept device property names in filters
+  (deprecation notice since 3.4.0).
 - Eliminate static `Horde_ActiveSync::$_*` properties (logger, device,
-  version).
+  version) (deprecation notice since 3.4.0).
 - Unify `serverid` vs backend folder names: one map, server IDs everywhere
   inside the library; backend IDs only at the driver boundary.
 - Fold `SyncCache` and per-collection state into the device object where
   practical.
-- Implement `Horde_ActiveSync_SyncKey` as a first-class type.
+- Implement `Horde_ActiveSync_SyncKey` as a first-class type. The owner
+  check added in [#116](https://github.com/horde/ActiveSync/pull/116) /
+  [#118](https://github.com/horde/ActiveSync/pull/118) (state rows are
+  bound to device id, user, and folder) belongs on that type.
 - Replace the PHP `serialize()` blobs in `sync_data` / `cache_data` with a
   versioned, cheaper serialization format (deferred from
   [#88](https://github.com/horde/ActiveSync/issues/88); see
   [`sync-performance.md`](sync-performance.md) *Deferred work*).
 - Dedicated columns (or tables) for hot SyncCache fields (`timestamp`,
   `lasthbsyncstarted`, per-collection synckeys) so partial reads and
-  compare-and-swap writes replace blob merges — supersedes the interim
-  dirty-field merge from #88 and overlaps “Stronger SyncCache CAS /
-  partial-field save” above.
+  compare-and-swap writes replace blob merges — supersedes the dirty-field
+  merge from #88 and the "Stronger SyncCache CAS / partial-field save"
+  follow-up under *Folder UID map* below. Requires a migration, which is why
+  it cannot land in a minor.
 
 ### Driver and backend shape
 
@@ -170,32 +249,32 @@ when work proceeds on FRAMEWORK_6_1.
   `Horde_ActiveSync_Collections` and the driver).
 - **Folder UID map vs volatile folder cache**
 
-  **Done:** Persistent SyncCache `foldermap` (`backend_serverid` →
+  **Done (3.x):** Persistent SyncCache `foldermap` (`backend_serverid` →
   `eas_folder_uid`) survives `clearFolders()`. FolderSync `synckey=0` no longer
   clears+saves an empty folders map mid-rebuild (Sql/Mongo `_resetDeviceState`);
   the live hierarchy is reconciled via `reconcileFolders()` after export.
-  Collection synckeys are kept across that reset as well, so explicit PING
+  Collection synckeys are kept across that reset as well
+  ([#121](https://github.com/horde/ActiveSync/pull/121)), so explicit PING
   requests keep monitoring the folders; `reconcileFolders()` drops the
-  collections of folders that are gone.
+  collections of folders that are gone. Collections with a synckey but no
+  `folders[]` cache row are healed from the foldermap or dropped as ghosts
+  ([#106](https://github.com/horde/ActiveSync/pull/106)).
   `getFolderUidToBackendIdMap()` prefers `foldermap`; Collections resolve UIDs
   via foldermap fallback when the folders cache entry is missing. Renames update
   foldermap in place; deletes prune map entries.
 
-  Deterministic UID generation (#81) remains as a safety net when the map is
-  empty (first sync / upgrade seed from `folders`). Opaque random UIDs for *new*
-  map entries can replace deterministic derivation in a follow-up once foldermap
-  has baked in production.
+  **Remaining for 6.2:**
 
-  **Optional follow-ups:**
+  1. Stronger SyncCache CAS / partial-field save to reduce last-write-wins under
+     concurrent non-FolderSync writers (merges into *Dedicated columns* above).
+  2. Fold into the storage refactor — overlaps "Unify serverid vs backend
+     folder names" and "Fold SyncCache into device object".
 
-  1. Switch new map entries to opaque (random) UIDs once foldermap is ubiquitous.
-  2. Stronger SyncCache CAS / partial-field save to reduce last-write-wins under
-     concurrent non-FolderSync writers.
-  3. Fold into Horde 6 storage refactor — overlaps “Unify serverid vs backend
-     folder names” and “Fold SyncCache into device object”.
+  Opaque UIDs for new map entries are listed under *Deferred*.
 
   **Key code paths:** `SyncCache.php` (`foldermap`, `reconcileFolders`,
-  `ensureFolderMap`), `State/{Base,Sql,Mongo}.php` (`getFolderUidToBackendIdMap`,
+  `ensureFolderMap`, `healCollectionsMissingFolderCache`),
+  `State/{Base,Sql,Mongo}.php` (`getFolderUidToBackendIdMap`,
   `_resetDeviceState`), `Collections.php`, `Request/FolderSync.php`.
 
 - Pass `FILTERTYPE_*` to the driver by constant, not precomputed cutoff
@@ -207,10 +286,17 @@ when work proceeds on FRAMEWORK_6_1.
   [#88](https://github.com/horde/ActiveSync/issues/88) — high risk in the
   message-building hot path for modest gain).
 - `Horde_ActiveSync_Change_Filter` (or equivalent) for client-specific
-  workarounds. Some MOVEITEMS duplication issues were fixed in the past, but
-  there is no general filter framework.
+  workarounds. `Horde_ActiveSync_Device::hasQuirk()`
+  ([#89](https://github.com/horde/ActiveSync/pull/89)) centralises the
+  *detection* of client quirks; a filter framework would centralise the
+  *application* of per-client change rewrites, which today still live at the
+  individual call sites (MOVEITEMS duplicates, draft aliasing, ...).
 - Move mail send/forward/reply helpers from `Horde_Core_ActiveSync_Mail` into
   the activesync package behind injectable mailer/identity dependencies.
+- **SMS:** today SMS is deliberately stubbed — imports return `IGNORESMS_*`
+  phantom UIDs so broken clients do not break email sync (deprecation notice
+  since 3.4.0). Pass SMS collections to the backend and let it opt in/out
+  instead of hard-coding ignores in `Horde_ActiveSync_Connector_Importer`.
 - **Backend error classification via SPL exceptions.** Today a backend
   signals "client data rejected, do not retry" (Sync `Status 6`) by throwing
   an exception that implements the marker interface
@@ -225,10 +311,12 @@ when work proceeds on FRAMEWORK_6_1.
   (`Turba_Exception_InvalidAttribute` first) — keep `implements
   InvalidDataThrowable` for the retry-policy contract, and let the `src/`
   driver classify on `UnexpectedValueException` / `InvalidArgumentException`
-  as well (review note by ralflang on horde/Exception#6). Do not widen the
-  `lib/` `Horde_Core_ActiveSync_Driver::_importFailure()` check on
-  FRAMEWORK_6_0: a DB result that fails an enum check is also an
-  `UnexpectedValueException` but a server problem (`Status 5`).
+  as well (review note by ralflang on horde/Exception#6). This is
+  cross-package work (Turba, Nag, Kronolith exceptions first) and therefore
+  cannot be an ActiveSync-only item. Do not widen the `lib/`
+  `Horde_Core_ActiveSync_Driver::_importFailure()` check on 6.0/6.1: a DB
+  result that fails an enum check is also an `UnexpectedValueException` but
+  a server problem (`Status 5`).
 
 ### Sync data structures
 
@@ -270,7 +358,7 @@ when work proceeds on FRAMEWORK_6_1.
   large initial mailbox syncs and to unify the `add` / `modify` / `delete`
   shapes between email and PIM collections. Streaming v1 ([#83](https://github.com/horde/ActiveSync/issues/83))
   uses count-based `maxmessagesperresponse` and per-message flush instead; a
-  proper Changes object can follow in Horde 6.
+  proper Changes object follows here.
 - Sync-reply objects per collection type; move logic out of
   `Horde_ActiveSync_Connector_Exporter_Sync`.
 - Configuration builder for server/driver construction (Ping-related settings
@@ -278,21 +366,15 @@ when work proceeds on FRAMEWORK_6_1.
 - **Unify batch-size vectors:** `maximumwindowsize` (client WindowSize
   override, ping settings) and `maxmessagesperresponse` (streaming batch
   cap, #83) both feed the same export-loop bound via `min()`. They stay
-  separate on FRAMEWORK_6_0 for rollback semantics (streaming cap must not
-  leak into buffered mode), but the Sync options / configuration-builder
-  refactor should collapse them into one batching policy.
-
-### SMS
-
-- Today SMS is deliberately stubbed: imports return `IGNORESMS_*` phantom
-  UIDs so broken clients do not break email sync. Horde 6 should pass SMS
-  collections to the backend and let it opt in/out instead of hard-coding
-  ignores in `Horde_ActiveSync_Connector_Importer`.
+  separate on 3.x for rollback semantics (streaming cap must not leak into
+  buffered mode), but the Sync options / configuration-builder refactor
+  should collapse them into one batching policy.
 
 ### Miscellaneous
 
-- Single logger access point (`Horde_ActiveSync_Debug` or similar) instead of
-  injecting `Horde_Log_Logger` everywhere.
+- Single logger access point instead of injecting `Horde_Log_Logger`
+  everywhere — resolved by PSR-3 constructor injection in the `src/` stack;
+  `_wrapLogger()` and `Horde_ActiveSync_Log_Logger_Deprecated` go away.
 - `Horde_ActiveSync_Message_Date` (or shared date helper) for POOM date
   normalisation currently scattered in message classes.
 - Device class hierarchy instead of one `Horde_ActiveSync_Device` with all
@@ -300,8 +382,52 @@ when work proceeds on FRAMEWORK_6_1.
 
 ## Recently completed
 
-Verified in the 3.x / FRAMEWORK_6_0 tree as of 2026-06. Removed from the
-active backlog; kept here so this file does not resurrect settled work.
+Verified in the 3.x tree (FRAMEWORK_6_0 and FRAMEWORK_6_1). Removed from
+the active backlog; kept here so this file does not resurrect settled work.
+
+### Since 2026-07 (3.1–3.3)
+
+- **Device-change state isolation** ([#116](https://github.com/horde/ActiveSync/pull/116),
+  [#118](https://github.com/horde/ActiveSync/pull/118), fixes #115): sync
+  state rows are bound to device id, user, and folder; a device presenting a
+  foreign key series gets `StateGone` and its own series. `State_Sql`
+  recovers from a failed `INSERT` on PostgreSQL; Mongo keeps the lock on the
+  document it was taken on.
+- **Keep collection synckeys across FolderSync `synckey=0`**
+  ([#121](https://github.com/horde/ActiveSync/pull/121) / 6.0 backport
+  [#122](https://github.com/horde/ActiveSync/pull/122)).
+- **Ghost collection healing** ([#106](https://github.com/horde/ActiveSync/pull/106)):
+  collections with a synckey but no `folders[]` row are restored from the
+  foldermap or dropped, instead of PING answering Status 7 forever.
+- **Ghost item eviction via deferred synthetic deletions**
+  ([#90](https://github.com/horde/ActiveSync/pull/90)).
+- **PING stall fixes** ([#103](https://github.com/horde/ActiveSync/pull/103),
+  fixes #102): no empty HTTP 200 on `COLLECTION_ERR_STALE`; per-collection
+  backlog flag resumes abandoned windowed SYNC drains.
+- **Per-item status for failed imports** ([#111](https://github.com/horde/ActiveSync/pull/111),
+  with [horde/Exception#6](https://github.com/horde/Exception/pull/6) and
+  [horde/Core#248](https://github.com/horde/Core/pull/248)): backends throw
+  `Horde\Exception\InvalidDataThrowable` to get Sync `Status 6` instead of
+  `Status 5`.
+- **`State_Sql` holds no DB transaction across backend calls**
+  ([#110](https://github.com/horde/ActiveSync/pull/110), fixes #109).
+- **Streamed mailbox Search** ([#105](https://github.com/horde/ActiveSync/pull/105))
+  so Gmail Android's 30 s read timeout no longer kills Search.
+- **Meeting requests read with the `Horde\Icalendar` reader**
+  ([#113](https://github.com/horde/ActiveSync/pull/113)).
+- **Forced Sync `TruncationSize` override** ([#96](https://github.com/horde/ActiveSync/pull/96))
+  and bogus `BINARY.SIZE` handling ([#98](https://github.com/horde/ActiveSync/pull/98)).
+- **Recurring-series `InstanceId` removes** applied in full
+  ([#97](https://github.com/horde/ActiveSync/pull/97)); draft no-op rewrites
+  skipped and `\Deleted` treated as removed ([#95](https://github.com/horde/ActiveSync/pull/95));
+  draft changes exported under the client's ServerId ([#93](https://github.com/horde/ActiveSync/pull/93)).
+- **Client quirks centralised** in `Horde_ActiveSync_Device::hasQuirk()`
+  ([#89](https://github.com/horde/ActiveSync/pull/89)).
+- **Operations monitor** ([#107](https://github.com/horde/ActiveSync/pull/107),
+  [#108](https://github.com/horde/ActiveSync/pull/108), epic #99):
+  `Horde\ActiveSync\Ops` health evaluator and DTOs; fleet snapshot in
+  `horde/core`; CLI and admin page in `horde/horde`.
+- **`src/` autoload declared in `.horde.yml`** ([#119](https://github.com/horde/ActiveSync/pull/119)).
 
 ### Protocol versions and commands
 
@@ -383,8 +509,8 @@ active backlog; kept here so this file does not resurrect settled work.
   Android) confirmation. Design and operator notes:
   [`sync-streaming.md`](sync-streaming.md). Motivated by
   [#77](https://github.com/horde/ActiveSync/issues/77).
-- Partial step toward the Horde 6 “Request / response pipeline” and
-  “Changes object” work — not a substitute for that refactor.
+- Partial step toward the 6.2 "Request / response pipeline" and
+  "Changes object" work — not a substitute for that refactor.
 
 ### Email sync and polling performance ([#88](https://github.com/horde/ActiveSync/issues/88), 2026-07-24)
 
@@ -404,8 +530,10 @@ active backlog; kept here so this file does not resurrect settled work.
 ### Stability (3.0.0-RC1 and related)
 
 - Deterministic EAS folder UIDs on cache rebuild (#81, 2026-07-09).
-- Persistent SyncCache `foldermap` + FolderSync reconcile (see
-  “Folder UID map vs volatile folder cache”).
+- Persistent SyncCache `foldermap` + FolderSync reconcile (#87; see
+  "Folder UID map vs volatile folder cache").
+- Idempotent email import so retries do not duplicate IMAP messages
+  ([#86](https://github.com/horde/ActiveSync/pull/86), fixes #85).
 - `FILTERTYPE_INCOMPLETETASKS`: pass FilterType to the driver; incomplete-only
   task sync in `horde/core` / `horde/nag`; no longer encode filter `8` as a
   Unix cutoff (avoids mail/calendar misconfiguration).
@@ -413,13 +541,14 @@ active backlog; kept here so this file does not resurrect settled work.
   returning status `12` (SYNC) / `7` (PING) after five ignored responses;
   escalates to KEYMISMATCH / server error so broken clients can recover.
 - SQL/Mongo row locks for parallel state access.
-- `State_Sql` holds no DB transaction across backend calls: lock
-  transactions are committed on acquire, so a failed backend statement no
-  longer aborts the whole Sync on PostgreSQL (#109).
 - Reject and repair corrupt `sync_data` on load/save.
 - Separate PING watermark from SYNC modseq (iOS mail loop fix).
 - Hardened initial-sync ACK and KEYMISMATCH on corrupt state.
 - Meeting invitation RSVP / `MeetingResponse` improvements.
+- Hardening round 2026-07-10 (#71, #73, #74, #76, #78, #79, #80, #82):
+  Autodiscover v2 JSON, base64 URI decoding, auth header parsing, XML
+  escaping, ValidateCert, invalid timezone blobs, null IMAP client /
+  charset guards, empty OOF messages.
 
 ### Older but still relevant
 

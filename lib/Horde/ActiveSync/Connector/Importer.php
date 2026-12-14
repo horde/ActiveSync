@@ -137,6 +137,13 @@ class Horde_ActiveSync_Connector_Importer
      * @todo Revisit passing $class for SMS. Probably pass class in the
      *       const'r.
      *
+     * @deprecated since 3.4.0 (SMS handling only) — SMS items are not
+     *             passed to the backend; the importer answers with a phantom
+     *             `IGNORESMS_<clientid>` server id so clients that insist on
+     *             SMS sync do not break mail sync. The next major release
+     *             hands SMS collections to the backend and lets it opt in or
+     *             out. Do not build on the `IGNORESMS_` prefix.
+     *
      * @return array|boolean  A stat array, or an array containing the 'error'
      *                        key on error, or false on duplicate addition.
      */
