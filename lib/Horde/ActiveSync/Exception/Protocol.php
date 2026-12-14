@@ -33,6 +33,4 @@
  * @package   ActiveSync
  * @since     3.4.0
  */
-class Horde_ActiveSync_Exception_Protocol extends Horde_ActiveSync_Exception
-{
-}
+class Horde_ActiveSync_Exception_Protocol extends Horde_ActiveSync_Exception {}
