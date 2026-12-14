@@ -14,11 +14,12 @@
  *
  * Deprecation notice (3.4.0): the WBXML tag constants on this class
  * (`SYNC_*`, `FOLDERHIERARCHY_*`, `POOMMAIL_*`, ...) follow legacy Z-Push
- * naming. The next major release moves them to dedicated codepage classes
- * named after the MS-AS* specifications and drops the non-protocol constants
- * from this class. Backends should reference the constants through
- * `Horde_ActiveSync::` only (never copy the literal values) so the rename
- * can be mechanical. See `doc/todo.md`, section *Horde 6.2*.
+ * naming. Horde 6.2 adds dedicated codepage classes under `src/` named
+ * after the MS-AS* specifications; these constants stay available and
+ * unchanged until Horde 7 removes them together with the `lib/` stack.
+ * Backends should reference the constants through `Horde_ActiveSync::`
+ * only (never copy the literal values) so the migration can be mechanical.
+ * See `doc/todo.md`, sections *Horde 6.2* and *Horde 7*.
  *
  * @license   http://www.horde.org/licenses/gpl GPLv2
  *
@@ -30,9 +31,9 @@
  * @property-read Horde_ActiveSync_Wbxml_Decoder $decoder The Wbxml decoder.
  * @property-read Horde_ActiveSync_State_Base $state      The state object.
  * @property-read Horde_Controller_Request_Http $request  The HTTP request object.
- *                @deprecated since 3.4.0 — the next major release replaces
- *                `Horde_Controller_Request_Http` with a `horde/http`
- *                (PSR-7) request object.
+ *                @deprecated since 3.4.0 — Horde 6.2 adds a `src/` stack
+ *                on a `horde/http` (PSR-7) request object behind a feature
+ *                switch; Horde 7 removes `Horde_Controller_Request_Http`.
  * @property-read Horde_ActiveSync_Driver_Base $driver    The backend driver object.
  * @property-read boolean|string $provisioning Provisioning support: True, False, or 'loose'
  * @property-read boolean $multipart Indicate this is a multipart request.
@@ -357,10 +358,10 @@ class Horde_ActiveSync
      * The logger for this class.
      *
      * @var Horde_Log_Logger
-     * @deprecated since 3.4.0 — process-global state. The next major release
-     *             injects the logger (PSR-3 `Psr\Log\LoggerInterface`) into
-     *             the objects that need it instead of reading it from here.
-     *             Do not add new readers of this property.
+     * @deprecated since 3.4.0 — process-global state. The Horde 6.2 `src/`
+     *             stack injects the logger (PSR-3 `Psr\Log\LoggerInterface`)
+     *             into the objects that need it; Horde 7 removes this
+     *             property with the `lib/` stack. Do not add new readers.
      */
     protected static $_logger;
 
@@ -383,8 +384,8 @@ class Horde_ActiveSync
      *
      * @var float
      * @deprecated since 3.4.0 — process-global state; see `$_logger`. The
-     *             negotiated protocol version becomes a per-request value
-     *             in the next major release.
+     *             negotiated protocol version is a per-request value in the
+     *             Horde 6.2 `src/` stack; Horde 7 removes this property.
      */
     protected static $_version;
 
@@ -428,8 +429,8 @@ class Horde_ActiveSync
      *
      * @var Horde_ActiveSync_Device
      * @deprecated since 3.4.0 — process-global state; see `$_logger`. The
-     *             device becomes a per-request value in the next major
-     *             release.
+     *             device is a per-request value in the Horde 6.2 `src/`
+     *             stack; Horde 7 removes this property.
      */
     protected static $_device;
 
@@ -437,11 +438,11 @@ class Horde_ActiveSync
      * The HTTP request object.
      *
      * @var Horde_Controller_Request_Http
-     * @deprecated since 3.4.0 — the next major release replaces
-     *             `Horde_Controller_Request_Http` with a `horde/http`
-     *             (PSR-7) request object and adds a matching response
-     *             object; header emission moves out of
-     *             `Horde_Rpc_ActiveSync`.
+     * @deprecated since 3.4.0 — the Horde 6.2 `src/` stack works on a
+     *             `horde/http` (PSR-7) request object and a matching
+     *             response object (header emission moves out of
+     *             `Horde_Rpc_ActiveSync`); Horde 7 removes
+     *             `Horde_Controller_Request_Http` from this class.
      */
     protected $_request;
 
@@ -546,8 +547,9 @@ class Horde_ActiveSync
      * @param Horde_ActiveSync_Wbxml_Endcoder $encoder  The Wbxml encoder.
      * @param Horde_ActiveSync_State_Base $state        The state driver.
      * @param Horde_Controller_Request_Http $request    The HTTP request object.
-     *        @deprecated since 3.4.0 — the parameter type changes to a
-     *        `horde/http` (PSR-7) request in the next major release.
+     *        @deprecated since 3.4.0 — the Horde 6.2 `src/` entry point
+     *        takes a `horde/http` (PSR-7) request; Horde 7 removes this
+     *        constructor with the `lib/` stack.
      *
      * @return Horde_ActiveSync  The ActiveSync server object.
      */
@@ -759,9 +761,9 @@ class Horde_ActiveSync
      * @param Horde_Log_Logger $logger  The logger to wrap.
      *
      * @return Horde_ActiveSync_Log_Logger  The wrapped logger.
-     * @deprecated since 3.4.0 — the next major release accepts a PSR-3
-     *             `Psr\Log\LoggerInterface` directly and removes this shim
-     *             together with `Horde_ActiveSync_Log_Logger_Deprecated`.
+     * @deprecated since 3.4.0 — the Horde 6.2 `src/` stack accepts a PSR-3
+     *             `Psr\Log\LoggerInterface` directly; Horde 7 removes this
+     *             shim together with `Horde_ActiveSync_Log_Logger_Deprecated`.
      */
     public static function _wrapLogger(Horde_Log_Logger $logger)
     {

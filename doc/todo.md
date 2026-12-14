@@ -7,19 +7,29 @@ see the doc index in the package `README.md` — in particular
 [`protocol-versions.md`](protocol-versions.md) (versions, commands, per-version
 behaviour) and [`configuration.md`](configuration.md) (deployment setup).
 
-Items are grouped by release target:
+Items are grouped by release target. The release model (agreed with the
+co-maintainer in the review of
+[#124](https://github.com/horde/ActiveSync/pull/124), 2026-12) is:
 
 - **Horde 6.1 / FRAMEWORK_6_1 (3.4.x)** — the line currently being released.
   Only additive, backward-compatible work lands here.
-- **Horde 6.2 (next major of this library)** — the breaking-change roadmap.
-  Do not implement those entries on FRAMEWORK_6_0 or FRAMEWORK_6_1.
+- **Horde 6.2 / FRAMEWORK_6_2** — the new `src/` API is **added** next to
+  the old one, the old API is **deprecated** and **feature-frozen**, and a
+  **feature switch** selects which stack serves a request. Nothing is
+  removed. `src/` classes that are still moving are annotated
+  `@experimental` (technology preview), which permits changes to that part
+  of the code inside an otherwise stable release.
+- **Horde 7 / FRAMEWORK_7_0** — the old `lib/` API and the feature switch
+  are **removed**. No breaking change happens before this line; it should
+  follow soon after 6.2.
 - **Deferred** — no release target.
 
 Status as of this review: `FRAMEWORK_6_1` was opened at 3.4.0-alpha and
 differs from `FRAMEWORK_6_0` only in CI/tooling (PHP 8.1 support dropped,
 php-cs-fixer, dynamic-property fixes) plus the bugfixes that are backported
 to both lines. None of the 6.2 roadmap below has been started; `src/` holds
-only the `Ops` health model and the `Calendar` time resolver.
+only the `Ops` health model and the `Calendar` time resolver, both of which
+are released, stable API (not `@experimental`).
 
 ## Horde 6.1 / FRAMEWORK_6_1 (3.4.x) — additive only
 
@@ -31,7 +41,8 @@ in a minor.
 ### Done for 3.4.0
 
 - **Deprecation annotations** (`@deprecated since 3.4.0`) on the API surface
-  the 6.2 refactor replaces, so backend authors get notice one release ahead:
+  that gets a `src/` replacement in 6.2 and is removed in 7.0, so backend
+  authors get notice two releases ahead:
   - `Horde_Controller_Request_Http` as constructor parameter, `$request`
     property, and `__get('request')` on `Horde_ActiveSync` → `horde/http`
     (PSR-7) request object.
@@ -106,28 +117,46 @@ library. The fleet snapshot service lives in `horde/core`; the
 Epic [#99](https://github.com/horde/ActiveSync/issues/99) tracked this and
 can be closed.
 
-## Horde 6.2 (breaking changes — planned refactor)
+## Horde 6.2 / FRAMEWORK_6_2 (new `src/` API next to the frozen `lib/` API)
 
 Do not start these ad hoc on FRAMEWORK_6_0 or FRAMEWORK_6_1. Each item
-touches public API surface, persisted state, or both. Target: the branch
-that opens for the next major release of this library after 6.1 ships.
+touches public API surface, persisted state, or both. Target: the
+`FRAMEWORK_6_2` branch once it opens.
 
-### Approach and instructions (agreed 2026-07)
+6.2 is **not** a breaking release. The items below describe the new `src/`
+stack; the old `lib/` stack stays in place, unchanged in behaviour, and
+keeps serving requests until a deployment flips the feature switch. The
+removal of `lib/` is a separate, later step (see *Horde 7* below). Where an
+entry says "rename", "replace", or "eliminate", read it as "the `src/`
+design does this differently from `lib/`" — not as an edit to `lib/`.
+
+### Approach and instructions (agreed 2026-07, refined 2026-12)
 
 Co-maintainer agreement for the larger reworks:
 
-1. **Branch:** land this work on the next-major branch, not on a release
-   line that is already in alpha/stable.
+1. **Branch:** land this work on `FRAMEWORK_6_2`, not on a release line
+   that is already in alpha/stable.
 2. **Build in `src/` first:** establish the clean PSR-4 architecture under
    `src/` (`Horde\ActiveSync\...`) as the primary implementation.
-3. **Leave `lib/` alone:** do not rewrite or migrate the legacy
-   `Horde_ActiveSync_*` classmap tree in lockstep. Keep `lib/` stable so
-   FRAMEWORK_6_0 / FRAMEWORK_6_1 consumers and the interim path stay
-   untouched.
+3. **Leave `lib/` alone — feature-freeze it:** do not rewrite or migrate the
+   legacy `Horde_ActiveSync_*` classmap tree in lockstep. Keep `lib/` stable
+   so FRAMEWORK_6_0 / FRAMEWORK_6_1 consumers and the interim path stay
+   untouched. From 6.2 on, `lib/` receives bugfixes only; new behaviour goes
+   into `src/`.
 4. **Feature switch:** when the `src/` stack is ready, introduce it behind a
    toggle (config / feature flag) so deployments can switch between the
    legacy `lib/` path and the new `src/` path. Make the cutover reversible
-   until the new stack is proven.
+   until the new stack is proven. Default stays legacy for all of 6.2.
+5. **`@experimental` for the preview:** annotate `src/` classes that are
+   still moving with `@experimental` in the class docblock. That marks them
+   as technology preview inside a stable release: their signatures may
+   change between 6.2.x releases without a deprecation cycle. Remove the
+   annotation when a class is final enough to be covered by the normal BC
+   promise. `src/` classes that already shipped as stable API (`Ops`,
+   `Calendar`) are not `@experimental` and follow the normal rules.
+6. **Deprecate, do not remove:** everything in `lib/` that the `src/` stack
+   supersedes carries `@deprecated` (the 3.4.0 annotations are the first
+   batch; extend them as the `src/` surface grows). Removal is 7.0 work.
 
 Practical rules while implementing:
 
@@ -142,8 +171,22 @@ Practical rules while implementing:
 - Document the flag name and default (legacy until explicitly enabled) when
   the switch lands.
 - The `@deprecated since 3.4.0` annotations listed under *Horde 6.1* mark
-  the surface this refactor removes; keep them in sync when the scope
-  changes.
+  the surface that `src/` supersedes; keep them in sync when the scope
+  changes, and point each one at its `src/` replacement once that exists.
+
+## Horde 7 / FRAMEWORK_7_0 (removal of the old API)
+
+The first line that may break backends. Planned content:
+
+- Remove the `lib/` stack and the feature switch; `src/` is the only
+  implementation.
+- Remove everything annotated `@deprecated` in 3.4.0 and later.
+- Drop the `@experimental` annotations that are still present; what ships
+  in 7.0 is the stable API.
+- Drop `horde/controller` from the dependency list.
+
+Should follow soon after 6.2 so the two stacks do not have to be maintained
+side by side for long.
 
 ### Architectural direction (review note, 2026-06-24)
 
