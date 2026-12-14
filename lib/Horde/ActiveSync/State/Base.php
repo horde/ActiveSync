@@ -1678,8 +1678,9 @@ abstract class Horde_ActiveSync_State_Base
      * @throws Horde_ActiveSync_Exception
      * @deprecated since 3.4.0 — the return shape (storage field hashes such
      *             as `device_id`, `device_user`) is a leaked backend detail.
-     *             The next major release returns `Horde_ActiveSync_Device`
-     *             objects and accepts device property names in filters.
+     *             The Horde 6.2 `src/` storage API returns
+     *             `Horde_ActiveSync_Device` objects and accepts device
+     *             property names in filters; Horde 7 removes this method.
      *             New callers should convert rows into
      *             `Horde_ActiveSync_Device` at the call site so they survive
      *             the change.
