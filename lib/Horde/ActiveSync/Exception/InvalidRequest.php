@@ -10,7 +10,11 @@
  * @package   ActiveSync
  */
 /**
- * Exception
+ * Exception thrown when the client request violates the EAS protocol
+ * (malformed WBXML, missing required elements, unsupported commands).
+ *
+ * Extends `Horde_ActiveSync_Exception_Protocol` since 3.4.0; it is still a
+ * `Horde_ActiveSync_Exception`, so existing catch blocks are unaffected.
  *
  * @license   http://www.horde.org/licenses/gpl GPLv2
  *
@@ -18,4 +22,4 @@
  * @author    Michael J Rubinsky <mrubinsk@horde.org>
  * @package   ActiveSync
  */
-class Horde_ActiveSync_Exception_InvalidRequest extends Horde_ActiveSync_Exception {}
+class Horde_ActiveSync_Exception_InvalidRequest extends Horde_ActiveSync_Exception_Protocol {}

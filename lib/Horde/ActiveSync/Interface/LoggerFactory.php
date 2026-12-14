@@ -28,6 +28,10 @@ interface Horde_ActiveSync_Interface_LoggerFactory
      * @param array $properties  The property array.
      *
      * @return Horde_Log_Logger  The logger object, correctly configured.
+     * @deprecated since 3.4.0 — the return type becomes a PSR-3
+     *             `Psr\Log\LoggerInterface` (for example `Horde\Log\Logger`)
+     *             in the next major release; `Horde_Log_Logger` will no
+     *             longer be accepted.
      */
     public function create($properties = []);
 }

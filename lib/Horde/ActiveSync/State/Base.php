@@ -1676,6 +1676,13 @@ abstract class Horde_ActiveSync_State_Base
      *
      * @return array  An array of device hashes
      * @throws Horde_ActiveSync_Exception
+     * @deprecated since 3.4.0 — the return shape (storage field hashes such
+     *             as `device_id`, `device_user`) is a leaked backend detail.
+     *             The next major release returns `Horde_ActiveSync_Device`
+     *             objects and accepts device property names in filters.
+     *             New callers should convert rows into
+     *             `Horde_ActiveSync_Device` at the call site so they survive
+     *             the change.
      */
     abstract public function listDevices();
 
