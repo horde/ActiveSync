@@ -41,6 +41,7 @@ class Horde_ActiveSync_Find_QueryMapper
                 limit: $params->limit,
                 rebuildResults: false,
                 deepTraversal: false,
+                searchId: $params->searchId,
             );
         }
 
@@ -69,6 +70,7 @@ class Horde_ActiveSync_Find_QueryMapper
             limit: $params->limit,
             rebuildResults: false,
             deepTraversal: $params->deepTraversal,
+            searchId: $params->searchId,
         );
     }
 }
