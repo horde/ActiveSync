@@ -11,6 +11,9 @@
 
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class Horde_ActiveSync_FindQueryMapperTest extends TestCase
 {
     public function testMailboxQueryMapsToSearchAndCriterion()
@@ -47,6 +50,10 @@ class Horde_ActiveSync_FindQueryMapperTest extends TestCase
             'from:alice@example.com subject:report',
             $search->query[0]['value'][Horde_ActiveSync_Request_Search::SEARCH_FREETEXT]
         );
+        $this->assertSame(
+            '00000000-0000-0000-0000-000000000001',
+            $search->searchId
+        );
     }
 
     public function testGalQueryMapsToSearchGalFormat()
@@ -66,5 +73,9 @@ class Horde_ActiveSync_FindQueryMapperTest extends TestCase
         $this->assertSame('gal', $search->type);
         $this->assertSame(['Michael'], $search->query);
         $this->assertFalse($search->deepTraversal);
+        $this->assertSame(
+            '00000000-0000-0000-0000-000000000002',
+            $search->searchId
+        );
     }
 }
