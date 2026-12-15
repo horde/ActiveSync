@@ -1,4 +1,18 @@
 ---
+3.3.2:
+  api: 3.3.2
+  state:
+    release: stable
+    api: stable
+  date: 2026-12-15
+  license:
+    identifier: GPL-2.0-only
+    uri: https://spdx.org/licenses/GPL-2.0-only.html
+  notes: |-
+    Merge pull request #129 from horde/fix/search-result-cache-staleness-6_0
+    style(activesync): import globals in FindEncodeResultTest
+    fix(activesync): skip unreadable Find hits instead of HTTP 500
+    fix(activesync): scope Find search cache by SearchId
 3.3.1:
   api: 3.3.1
   state:

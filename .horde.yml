@@ -13,7 +13,7 @@ authors:
     active: true
     role: lead
 version:
-  release: 3.3.1
+  release: 3.3.2
   api: 3.0.0alpha1
 state:
   release: stable
@@ -73,6 +73,7 @@ ci-platform:
     - php: ^8.1
     - composer-plugin-api: ^2.2.0
     - ext-bcmath
+    - ext-ctype
     - ext-dom
     - ext-hash
     - ext-iconv
@@ -85,6 +86,7 @@ ci-platform:
     - php: ^8.2
     - composer-plugin-api: ^2.2.0
     - ext-bcmath
+    - ext-ctype
     - ext-dom
     - ext-hash
     - ext-iconv
@@ -97,6 +99,7 @@ ci-platform:
     - php: ^8.3
     - composer-plugin-api: ^2.2.0
     - ext-bcmath
+    - ext-ctype
     - ext-dom
     - ext-hash
     - ext-iconv
@@ -109,6 +112,7 @@ ci-platform:
     - php: ^8.4
     - composer-plugin-api: ^2.2.0
     - ext-bcmath
+    - ext-ctype
     - ext-dom
     - ext-hash
     - ext-iconv
@@ -121,6 +125,7 @@ ci-platform:
     - php: ^8.5
     - composer-plugin-api: ^2.2.0
     - ext-bcmath
+    - ext-ctype
     - ext-dom
     - ext-hash
     - ext-iconv
@@ -133,6 +138,7 @@ ci-platform:
     - php: ^8.6
     - composer-plugin-api: ^2.2.0
     - ext-bcmath
+    - ext-ctype
     - ext-dom
     - ext-hash
     - ext-iconv
