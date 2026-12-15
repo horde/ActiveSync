@@ -265,8 +265,15 @@ class Horde_ActiveSync_Request_Find extends Horde_ActiveSync_Request_SyncBase
                             );
                             break;
                         }
-                        if ($this->_encodeResult($row, $type, $bodyPrefs, $mime)) {
-                            $returned++;
+                        try {
+                            if ($this->_encodeResult($row, $type, $bodyPrefs, $mime)) {
+                                $returned++;
+                            }
+                        } catch (Horde_ActiveSync_Exception_TemporaryFailure $e) {
+                            // Partial WBXML may already be on the wire; finish
+                            // the response with the hits we have instead of
+                            // escalating to HTTP 500.
+                            break;
                         }
                     }
                 }
@@ -393,12 +400,17 @@ class Horde_ActiveSync_Request_Find extends Horde_ActiveSync_Request_SyncBase
     /**
      * Encode a single Find result.
      *
+     * Per-hit fetch failures must not abort the whole Find response: skip the
+     * bad hit (or stop on temporary IMAP failure) so already-encoded results
+     * stay usable and the command does not escalate to HTTP 500.
+     *
      * @param array       $row        Search hit from getSearchResults().
      * @param string|null $type       Search type.
      * @param array       $bodyprefs  Body preference options.
      * @param integer     $mime       MIME support flag.
      *
      * @return boolean  True if the result was encoded.
+     * @throws Horde_ActiveSync_Exception_TemporaryFailure
      */
     protected function _encodeResult(array $row, $type, array $bodyprefs, $mime)
     {
@@ -409,6 +421,20 @@ class Horde_ActiveSync_Request_Find extends Horde_ActiveSync_Request_SyncBase
                     $bodyprefs,
                     $mime
                 );
+            } catch (Horde_ActiveSync_Exception_TemporaryFailure $e) {
+                $this->_logger->err(sprintf(
+                    'Find: temporary failure fetching %s (%s); stopping result encoding.',
+                    $row['uniqueid'],
+                    $this->_formatFindFetchError($e)
+                ));
+                throw $e;
+            } catch (Horde_ActiveSync_Exception $e) {
+                $this->_logger->err(sprintf(
+                    'Find: error fetching %s (%s), skipping result.',
+                    $row['uniqueid'],
+                    $this->_formatFindFetchError($e)
+                ));
+                return false;
             } catch (Horde_Exception_NotFound $e) {
                 $this->_logger->info(sprintf(
                     'Find: message %s no longer available (%s), skipping result.',
@@ -546,6 +572,28 @@ class Horde_ActiveSync_Request_Find extends Horde_ActiveSync_Request_SyncBase
         }
 
         return HordeString::substr((string) $data, 0, 255);
+    }
+
+    /**
+     * Build a single-line fetch-error summary including previous exceptions
+     * and IMAP server response details when available.
+     *
+     * @author Torben Dannhauer <torben@dannhauer.de>
+     *
+     * @param Throwable $e  The caught exception.
+     */
+    protected function _formatFindFetchError(Throwable $e): string
+    {
+        $parts = [];
+        for ($current = $e; $current !== null; $current = $current->getPrevious()) {
+            $part = $current->getMessage();
+            if (isset($current->details) && strlen((string) $current->details)) {
+                $part .= ' [' . $current->details . ']';
+            }
+            $parts[] = $part;
+        }
+
+        return implode(' <- ', $parts);
     }
 
     /**
