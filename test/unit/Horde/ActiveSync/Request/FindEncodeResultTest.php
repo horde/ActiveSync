@@ -23,6 +23,8 @@ use Horde_Log_Handler_Null;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use Horde_ActiveSync_Wbxml_Encoder;
+use Throwable;
 
 #[CoversClass(Horde_ActiveSync_Request_Find::class)]
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
@@ -86,9 +88,9 @@ class FindEncodeResultTest extends TestCase
     }
 
     /**
-     * @param \Throwable $e
+     * @param Throwable $e
      */
-    protected function _findWithDriverThrowing(\Throwable $e): Horde_ActiveSync_Request_Find
+    protected function _findWithDriverThrowing(Throwable $e): Horde_ActiveSync_Request_Find
     {
         $driver = $this->createMock(Horde_ActiveSync_Driver_Base::class);
         $driver->method('itemOperationsFetchMailbox')->willThrowException($e);
@@ -99,7 +101,7 @@ class FindEncodeResultTest extends TestCase
         $ref->getProperty('_driver')->setValue($find, $driver);
         $ref->getProperty('_encoder')->setValue(
             $find,
-            $this->createMock(\Horde_ActiveSync_Wbxml_Encoder::class)
+            $this->createMock(Horde_ActiveSync_Wbxml_Encoder::class)
         );
         $ref->getProperty('_logger')->setValue(
             $find,
