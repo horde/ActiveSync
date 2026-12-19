@@ -2,6 +2,11 @@
 
 class HordeActiveSyncPeruserAccountonlyRwstatus extends Horde_Db_Migration_Base
 {
+    public function precheck()
+    {
+        return class_exists('Horde_ActiveSync');
+    }
+
     public function up()
     {
         $columns = $this->_connection->columns('horde_activesync_device_users');
