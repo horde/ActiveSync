@@ -1,4 +1,18 @@
 ---
+3.3.3:
+  api: 3.3.3
+  state:
+    release: stable
+    api: stable
+  date: 2026-12-22
+  license:
+    identifier: GPL-2.0-only
+    uri: https://spdx.org/licenses/GPL-2.0-only.html
+  notes: |-
+    Merge pull request #134 from horde/test/sync-options-regression-6_0
+    fix(activesync): skip unknown elements in BodyPreference and GetItemEstimate OPTIONS
+    test(activesync): add the Sync OPTIONS parser regression test
+    fix: ActiveSync deadlock loop reported in ML
 3.3.2:
   api: 3.3.2
   state:
