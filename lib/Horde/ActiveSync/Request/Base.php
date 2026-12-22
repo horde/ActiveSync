@@ -239,6 +239,45 @@ abstract class Horde_ActiveSync_Request_Base
     }
 
     /**
+     * Consume the next element in the stream, including any nested content.
+     *
+     * Parser loops that probe for a fixed set of tags must call this when
+     * the next element is none of them. Leaving the element in the stream
+     * makes the loop peek at the same tag forever (see PR #132).
+     *
+     * @author Torben Dannhauer <torben@dannhauer.de>
+     *
+     * @return boolean  False if the stream ended before the element closed.
+     */
+    protected function _skipElement()
+    {
+        $depth = 0;
+        while (1) {
+            $element = $this->_decoder->getElement();
+            if ($element === false) {
+                $this->_logger->err('Unexpected end of stream while skipping an element.');
+                return false;
+            }
+            if ($element[Horde_ActiveSync_Wbxml::EN_TYPE] == Horde_ActiveSync_Wbxml::EN_TYPE_STARTTAG) {
+                if ($depth == 0) {
+                    $this->_logger->notice(sprintf(
+                        'Skipping unsupported element: %s',
+                        $element[Horde_ActiveSync_Wbxml::EN_TAG]
+                    ));
+                }
+                if (!$this->_decoder->isEmptyElement($element)) {
+                    $depth++;
+                }
+            } elseif ($element[Horde_ActiveSync_Wbxml::EN_TYPE] == Horde_ActiveSync_Wbxml::EN_TYPE_ENDTAG) {
+                $depth--;
+            }
+            if ($depth <= 0) {
+                return true;
+            }
+        }
+    }
+
+    /**
      * Handle the request.
      *
      * @return boolean
