@@ -1939,10 +1939,11 @@ class Horde_ActiveSync_Request_Sync extends Horde_ActiveSync_Request_SyncBase
     public function _parseSyncOptions(&$collection)
     {
         $options = [];
-        $haveElement = false;
 
         // These can be sent in any order.
         while (1) {
+            $haveElement = false;
+
             if ($this->_decoder->getElementStartTag(Horde_ActiveSync::SYNC_FILTERTYPE)) {
                 $options['filtertype'] = $this->_decoder->getElementContent();
                 $haveElement = true;
@@ -1965,6 +1966,7 @@ class Horde_ActiveSync_Request_Sync extends Horde_ActiveSync_Request_SyncBase
             }
 
             if ($this->_decoder->getElementStartTag(Horde_ActiveSync::AIRSYNCBASE_BODYPREFERENCE)) {
+                $haveElement = true;
                 $this->_bodyPrefs($options);
             }
 
