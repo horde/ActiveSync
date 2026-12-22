@@ -18,6 +18,8 @@ use Horde_ActiveSync_Wbxml_Encoder;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use ReflectionMethod;
+
 /**
  * PR https://github.com/horde/ActiveSync/pull/132 regression test
  */
@@ -69,9 +71,9 @@ class SyncOptionsTest extends TestCase
     protected function _driver()
     {
         $abstractMethods = array_map(
-            static fn(\ReflectionMethod $method): string => $method->getName(),
+            static fn(ReflectionMethod $method): string => $method->getName(),
             (new ReflectionClass(Horde_ActiveSync_Driver_Base::class))
-                ->getMethods(\ReflectionMethod::IS_ABSTRACT)
+                ->getMethods(ReflectionMethod::IS_ABSTRACT)
         );
 
         return $this->getMockBuilder(Horde_ActiveSync_Driver_Base::class)
