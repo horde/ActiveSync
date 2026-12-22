@@ -92,7 +92,10 @@ abstract class Horde_ActiveSync_Request_SyncBase extends Horde_ActiveSync_Reques
             $options['bodyprefs'] = [];
         }
         while (1) {
+            $haveElement = false;
+
             if ($this->_decoder->getElementStartTag(Horde_ActiveSync::AIRSYNCBASE_TYPE)) {
+                $haveElement = true;
                 $body_pref['type'] = $this->_decoder->getElementContent();
                 if (!$this->_decoder->getElementEndTag()) {
                     $this->_statusCode = self::STATUS_PROTERROR;
@@ -102,6 +105,7 @@ abstract class Horde_ActiveSync_Request_SyncBase extends Horde_ActiveSync_Reques
             }
 
             if ($this->_decoder->getElementStartTag(Horde_ActiveSync::AIRSYNCBASE_TRUNCATIONSIZE)) {
+                $haveElement = true;
                 $body_pref['truncationsize'] = $this->_decoder->getElementContent();
                 if (!$this->_decoder->getElementEndTag()) {
                     $this->_statusCode = self::STATUS_PROTERROR;
@@ -111,6 +115,7 @@ abstract class Horde_ActiveSync_Request_SyncBase extends Horde_ActiveSync_Reques
             }
 
             if ($this->_decoder->getElementStartTag(Horde_ActiveSync::AIRSYNCBASE_ALLORNONE)) {
+                $haveElement = true;
                 $body_pref['allornone'] = $this->_decoder->getElementContent();
                 if (!$this->_decoder->getElementEndTag()) {
                     $this->_statusCode = self::STATUS_PROTERROR;
@@ -120,6 +125,7 @@ abstract class Horde_ActiveSync_Request_SyncBase extends Horde_ActiveSync_Reques
             }
 
             if ($this->_decoder->getElementStartTag(Horde_ActiveSync::AIRSYNCBASE_PREVIEW)) {
+                $haveElement = true;
                 $body_pref['preview'] = $this->_decoder->getElementContent();
                 if (!$this->_decoder->getElementEndTag()) {
                     $this->_statusCode = self::STATUS_PROTERROR;
@@ -129,10 +135,16 @@ abstract class Horde_ActiveSync_Request_SyncBase extends Horde_ActiveSync_Reques
             }
 
             $e = $this->_decoder->peek();
-            if ($e[Horde_ActiveSync_Wbxml::EN_TYPE] == Horde_ActiveSync_Wbxml::EN_TYPE_ENDTAG) {
+            if ($e !== false && $e[Horde_ActiveSync_Wbxml::EN_TYPE] == Horde_ActiveSync_Wbxml::EN_TYPE_ENDTAG) {
                 $this->_decoder->getElementEndTag();
                 $options['bodyprefs'][$body_pref['type']] = $body_pref;
                 break;
+            } elseif (!$haveElement && !$this->_skipElement()) {
+                // Neither a known child nor the closing tag, and the unknown
+                // element could not be consumed: the stream is truncated.
+                $this->_statusCode = self::STATUS_PROTERROR;
+                $this->_handleError($options);
+                exit;
             }
         }
     }
