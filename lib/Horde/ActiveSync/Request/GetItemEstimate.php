@@ -120,48 +120,15 @@ class Horde_ActiveSync_Request_GetItemEstimate extends Horde_ActiveSync_Request_
                         break;
                     case Horde_ActiveSync::SYNC_OPTIONS:
                         // EAS > 12.1 only.
-                        while (1) {
-                            $firstOption = true;
-                            if ($this->_decoder->getElementStartTag(Horde_ActiveSync::SYNC_FOLDERTYPE)) {
-                                $class = $this->_decoder->getElementContent();
-                                if (!$this->_decoder->getElementEndTag()) {
-                                    throw new Horde_ActiveSync_Exception('Protocol Error');
-                                }
-                            } elseif ($firstOption) {
-                                // Default options?
-                            }
-                            $firstOption = false;
-
-                            if ($this->_decoder->getElementStartTag(Horde_ActiveSync::SYNC_FILTERTYPE)) {
-                                // Set filtertype? self::$decoder->getElementContent());
-                                $filtertype = $this->_decoder->getElementContent();
-                                if (!$this->_decoder->getElementEndTag()) {
-                                    throw new Horde_ActiveSync_Exception('Protocol Error');
-                                }
-                            }
-                            if ($this->_decoder->getElementStartTag(Horde_ActiveSync::SYNC_WINDOWSIZE)) {
-                                // Setwindowsize ($maxitems = self::$decoder->getElementContent());
-                                if (!$this->_decoder->getElementEndTag()) {
-                                    throw new Horde_ActiveSync_Exception('Protocol Error');
-                                }
-                            }
-
-                            // Only supported for 'RI' searches - which we don't support
-                            // need to parse it though to avoid wbxml errors.
-                            if ($this->_decoder->getELementStartTag(Horde_ActiveSync::SYNC_MAXITEMS)) {
-                                if ($collectionid != 'RI') {
-                                    $gStatus = self::STATUS_INVALIDCOL;
-                                }
-                                if (!$this->_decoder->getElementEndTag()) {
-                                    throw new Horde_ActiveSync_Exception('Protocol Error');
-                                }
-                            }
-
-                            $elm = $this->_decoder->peek();
-                            if ($elm[Horde_ActiveSync_Wbxml::EN_TYPE] == Horde_ActiveSync_Wbxml::EN_TYPE_ENDTAG) {
-                                $this->_decoder->getElementEndTag();
-                                break;
-                            }
+                        $folderOptions = $this->_parseOptions($collectionid ?? null);
+                        if (isset($folderOptions['class'])) {
+                            $class = $folderOptions['class'];
+                        }
+                        if (isset($folderOptions['filtertype'])) {
+                            $filtertype = $folderOptions['filtertype'];
+                        }
+                        if (!empty($folderOptions['invalidcollection'])) {
+                            $gStatus = self::STATUS_INVALIDCOL;
                         }
                 }
             }
@@ -243,4 +210,79 @@ class Horde_ActiveSync_Request_GetItemEstimate extends Horde_ActiveSync_Request_
         return true;
     }
 
+    /**
+     * Parse the OPTIONS block of a GETITEMESTIMATE folder.
+     *
+     * The opening OPTIONS tag has already been consumed. Children may come
+     * in any order; unknown children are skipped so the loop always
+     * advances.
+     *
+     * @author Torben Dannhauer <torben@dannhauer.de>
+     *
+     * @param string|null $collectionid  The folder id, if already parsed.
+     *
+     * @return array  Parsed values. Keys (each present only when sent):
+     *   - class: (string) Collection class from FOLDERTYPE.
+     *   - filtertype: (string) FILTERTYPE value.
+     *   - invalidcollection: (boolean) True if MAXITEMS was sent for a
+     *     collection other than 'RI'.
+     *
+     * @throws Horde_ActiveSync_Exception  On a malformed or truncated stream.
+     */
+    protected function _parseOptions($collectionid)
+    {
+        $options = [];
+
+        while (1) {
+            $haveElement = false;
+
+            if ($this->_decoder->getElementStartTag(Horde_ActiveSync::SYNC_FOLDERTYPE)) {
+                $haveElement = true;
+                $options['class'] = $this->_decoder->getElementContent();
+                if (!$this->_decoder->getElementEndTag()) {
+                    throw new Horde_ActiveSync_Exception('Protocol Error');
+                }
+            }
+
+            if ($this->_decoder->getElementStartTag(Horde_ActiveSync::SYNC_FILTERTYPE)) {
+                $haveElement = true;
+                $options['filtertype'] = $this->_decoder->getElementContent();
+                if (!$this->_decoder->getElementEndTag()) {
+                    throw new Horde_ActiveSync_Exception('Protocol Error');
+                }
+            }
+
+            if ($this->_decoder->getElementStartTag(Horde_ActiveSync::SYNC_WINDOWSIZE)) {
+                $haveElement = true;
+                // Not used for the estimate; consume the value.
+                $this->_decoder->getElementContent();
+                if (!$this->_decoder->getElementEndTag()) {
+                    throw new Horde_ActiveSync_Exception('Protocol Error');
+                }
+            }
+
+            // Only supported for 'RI' searches - which we don't support.
+            // Parse it anyway to keep the WBXML stream in sync.
+            if ($this->_decoder->getElementStartTag(Horde_ActiveSync::SYNC_MAXITEMS)) {
+                $haveElement = true;
+                $this->_decoder->getElementContent();
+                if ($collectionid != 'RI') {
+                    $options['invalidcollection'] = true;
+                }
+                if (!$this->_decoder->getElementEndTag()) {
+                    throw new Horde_ActiveSync_Exception('Protocol Error');
+                }
+            }
+
+            $elm = $this->_decoder->peek();
+            if ($elm !== false && $elm[Horde_ActiveSync_Wbxml::EN_TYPE] == Horde_ActiveSync_Wbxml::EN_TYPE_ENDTAG) {
+                $this->_decoder->getElementEndTag();
+                break;
+            } elseif (!$haveElement && !$this->_skipElement()) {
+                throw new Horde_ActiveSync_Exception('Protocol Error');
+            }
+        }
+
+        return $options;
+    }
 }
